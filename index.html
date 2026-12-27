@@ -581,6 +581,23 @@ nav.side .tiles button{background:#161919}
 .prox{background:#0d5f67!important}.prox::after{display:none!important}
 .prox .tag{background:none!important;color:rgba(255,255,255,.75)!important;padding:0!important;font-size:12px!important;font-weight:500!important}
 .tag2{background:none!important;border:0!important;color:var(--mut)!important;font-weight:500!important;padding:0!important}
+
+/* v6: listas em bloco único, sem um cartão por linha */
+.tl,.ins{gap:0!important;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:var(--card)}
+.tl>*,.ins>.ir{border:0!important;border-radius:0!important;margin:0!important;background:transparent!important}
+.tl>*+*,.ins>.ir+.ir{border-top:1px solid var(--ln)!important}
+.tl>.row:hover{background:#1b1f1f!important}
+.ins>.ir{padding:10px 16px!important}
+/* alertas do estoque: faixa discreta com traço lateral */
+.alr{gap:10px!important}
+.alr div{background:var(--card)!important;border:1px solid var(--ln);border-left:3px solid var(--amb)!important;border-radius:4px!important;flex:0 0 260px!important;padding:10px 14px!important}
+.alr div.b{border-left-color:var(--red)!important}
+.alr small{color:var(--amb)}.alr div.b small{color:var(--red-t)}
+/* menu: contador em vez de bolinha */
+nav.side .lrow i{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;font-style:normal;font-size:11px;font-weight:600;color:var(--mut);margin-left:auto}
+nav.side .lrow i.w{color:var(--amb)}
+nav.side .lrow i:empty{display:none}
+.tl .row .btn{background:transparent!important;border:1px solid var(--ln)!important;color:var(--ink)!important}.tl .row .btn:hover{border-color:var(--ind)!important;color:var(--pe-t)!important}
 </style>
 
 
@@ -749,11 +766,11 @@ function nav(){
  $('nav').innerHTML=`<div class="logo"><i>C</i><span class="lg"><b>Clínica Exemplo</b><small>${({odonto:'Odontologia',vet:'Veterinária',estetica:'Estética',fisio:'Fisioterapia'})[S.tipo]}</small></span><span class="col">${ic('painelL')}</span></div>
  <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente</button>
  <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'||id==='procs'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
- <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':'ok'}" title="${al?al+' alertas':'Tudo em ordem'}"></i></button>
+ <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>
  <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
- <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i class="${S.db.ags.some(a=>a.conv&&!a.pago&&a.st==='realizado')?'w':'ok'}" title="Repasses a receber"></i></button>
- <button class="lrow" data-a="margem">${ic('margem')}Custo e margem<i class="ok"></i></button>
- <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i class="${sum?'w':''}" title="${sum} pacientes"></i></button>
+ <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i title="Repasses a receber">${(()=>{const v=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').reduce((s,a)=>s+a.valor,0);return v?(v/1000).toFixed(1).replace('.',',')+'k':''})()}</i></button>
+ <button class="lrow" data-a="margem">${ic('margem')}Custo e margem</button>
+ <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button>
  <div class="stit">Meses</div>
  <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div>
  <div class="stit">Próximas consultas</div>
