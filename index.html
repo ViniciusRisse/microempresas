@@ -630,6 +630,16 @@ header.top{border-bottom:1px solid var(--ln)!important}
 /* menu: grupos separados por uma linha fina, itens sem linha */
 nav.side .stit{border-top:1px solid var(--ln);padding-top:14px;margin-top:10px!important}
 nav.side .tiles{margin-bottom:4px}
+
+/* v8: menu em grupos com fundo próprio, sem linhas */
+nav.side .stit{display:none}
+nav.side .grp{background:var(--grp);border-radius:8px;padding:8px 6px 6px;margin-top:6px;display:flex;flex-direction:column;gap:1px}
+nav.side .gt{font-size:11px;font-weight:600;color:var(--mut);padding:2px 8px 6px}
+nav.side .grp .lrow,nav.side .grp .meses button,nav.side .grp .plist2 button{min-height:34px!important}
+nav.side .grp .meses,nav.side .grp .plist2{margin:0}
+:root{--grp:#171a1a}
+:root[data-tema=claro]{--grp:#dde2df}
+@media(max-width:860px){nav.side .grp{display:contents}nav.side .gt{display:none}}
 </style>
 
 
@@ -800,15 +810,15 @@ function nav(){
  $('nav').innerHTML=`<div class="logo"><i>C</i><span class="lg"><b>Clínica Exemplo</b><small>${({odonto:'Odontologia',vet:'Veterinária',estetica:'Estética',fisio:'Fisioterapia'})[S.tipo]}</small></span><span class="col">${ic('painelL')}</span></div>
  <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente</button>
  <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'||id==='procs'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
- <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>
+ <div class="grp"><div class="gt">Gestão</div> <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>
  <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
  <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i title="Repasses a receber">${(()=>{const v=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').reduce((s,a)=>s+a.valor,0);return v?(v/1000).toFixed(1).replace('.',',')+'k':''})()}</i></button>
  <button class="lrow" data-a="margem">${ic('margem')}Custo e margem</button>
- <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button>
- <div class="stit">Meses</div>
- <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div>
- <div class="stit">Próximas consultas</div>
- <div class="plist2">${prox.map(a=>`<button data-a="ver" data-v="${a.id}"><i style="background:${CORP[a.prof]}"></i><span>${esc(P(a.pac).nome)}</span><small>${a.d===ymd(agora)?'hoje':dShort(a.d).slice(0,5)} ${hm(a.t)}</small></button>`).join('')||'<p class="mut sm">Nada marcado.</p>'}</div>
+ <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button></div>
+ <div class="grp"><div class="gt">Meses</div>
+ <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div></div>
+ <div class="grp"><div class="gt">Próximas consultas</div>
+ <div class="plist2">${prox.map(a=>`<button data-a="ver" data-v="${a.id}"><i style="background:${CORP[a.prof]}"></i><span>${esc(P(a.pac).nome)}</span><small>${a.d===ymd(agora)?'hoje':dShort(a.d).slice(0,5)} ${hm(a.t)}</small></button>`).join('')||'<p class="mut sm">Nada marcado.</p>'}</div></div>
  <div class="sumcard"><small>Faturado no mês</small><div><b class="num">${brl0(fat)}</b><span class="num">${brl0(rec)} recebido</span></div></div>
  <button class="dash" data-a="nova">${ic('mais')}Nova consulta</button>`;
 }
