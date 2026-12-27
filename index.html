@@ -817,7 +817,7 @@ function prepConv(db){
   a.conv=c.id;a.valor=v;if(a.st==='realizado'){const velho=a.d.slice(0,7)<mes;a.pago=velho;a.forma=velho?'Convênio':''}});
  return db;
 }
-const GASTOS=[['Recepcionista','Funcionários',2200],['Auxiliar','Funcionários',2000],['Encargos dos funcionários','Funcionários',1500],['Aluguel da sala','Aluguel',3800],['Internet e telefone','Internet e telefone',190],['Luz e água','Contas da casa',520],['Parcela de equipamento','Equipamentos',1100],['Manutenção de equipamentos','Equipamentos',250],['Contador','Serviços',450],['Estacionamento','Outros',300]];
+const GASTOS=[['Aluguel da sala','Aluguel',3800],['Internet e telefone','Internet e telefone',190],['Luz e água','Contas da casa',520],['Parcela de equipamento','Equipamentos',1100],['Manutenção de equipamentos','Equipamentos',250],['Contador','Serviços',450],['Estacionamento','Outros',300]];
 const CATS=['Funcionários','Aluguel','Internet e telefone','Contas da casa','Equipamentos','Serviços','Outros'];
 const gastosIni=tipo=>{const f={odonto:1,vet:1,estetica:.9,fisio:.6}[tipo]||1;return GASTOS.map(([nome,cat,v],i)=>({id:'g'+i,nome,cat,valor:Math.round(v*f/10)*10}))};
 const gFix=()=>S.db.gastos.reduce((s,g)=>s+g.valor,0);
@@ -829,6 +829,7 @@ const INS=id=>S.db.ins.find(i=>i.id===id);
 const custo=pr=>pr.itens.reduce((s,[id,q])=>s+INS(id).custo*q,0);
 const vet=()=>S.tipo==='vet';
 const $=id=>document.getElementById(id);
+const numv=x=>{const t=String(x??'').trim();return t===''?NaN:parseFloat(t.replace(/\./g,'').replace(',','.'))};
 const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const fq=q=>Number.isInteger(q)?q:q.toFixed(1).replace('.',',');
 const diasAte=s=>Math.round((pd(s)-pd(ymd(agora)))/864e5);
@@ -1003,8 +1004,8 @@ function financeiro(){
  ${devem.length>6?`<p class="mut sm" style="margin-top:10px">E mais ${devem.length-6} em aberto.</p>`:''}</div></div>
  <div class="bx gst"><div class="hd"><h2>Gastos da clínica</h2><span class="mut sm">valores por mês, mude à vontade</span></div>
  <div class="gw"><div><table class="gt2"><thead><tr><th>Gasto</th><th>Tipo</th><th class="r">Por mês</th><th></th></tr></thead><tbody>
- ${S.db.gastos.map(g=>`<tr><td>${esc(g.nome)}</td><td class="mut">${esc(g.cat)}</td><td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="10" id="gv-${g.id}" data-gasto="${g.id}" value="${g.valor}" aria-label="Valor de ${esc(g.nome)}"></label></td><td class="r"><button class="gx" data-a="gdel" data-v="${g.id}" aria-label="Tirar ${esc(g.nome)}" title="Tirar">×</button></td></tr>`).join('')}
- <tr class="gnovo"><td><input id="gNome" placeholder="Novo gasto, ex.: Limpeza" aria-label="Nome do novo gasto"></td><td><select id="gCat" aria-label="Tipo do gasto">${CATS.map(c=>`<option ${c==='Outros'?'selected':''}>${c}</option>`).join('')}</select></td><td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="10" id="gVal" placeholder="0" aria-label="Valor do novo gasto"></label></td><td class="r"><button class="btn s" data-a="gadd">Adicionar</button></td></tr>
+ ${S.db.gastos.map(g=>`<tr><td>${esc(g.nome)}</td><td class="mut">${esc(g.cat)}</td><td class="r"><label class="pin"><span>R$</span><input type="text" inputmode="decimal" autocomplete="off" data-num id="gv-${g.id}" data-gasto="${g.id}" value="${g.valor}" aria-label="Valor de ${esc(g.nome)}"></label></td><td class="r"><button class="gx" data-a="gdel" data-v="${g.id}" aria-label="Tirar ${esc(g.nome)}" title="Tirar">×</button></td></tr>`).join('')}
+ <tr class="gnovo"><td><input id="gNome" placeholder="Novo gasto, ex.: Limpeza" aria-label="Nome do novo gasto"></td><td><select id="gCat" aria-label="Tipo do gasto">${CATS.map(c=>`<option ${c==='Outros'?'selected':''}>${c}</option>`).join('')}</select></td><td class="r"><label class="pin"><span>R$</span><input type="text" inputmode="decimal" autocomplete="off" data-num id="gVal" placeholder="0" aria-label="Valor do novo gasto"></label></td><td class="r"><button class="btn s" data-a="gadd">Adicionar</button></td></tr>
  </tbody></table></div>
  <div class="conta"><h3>Conta do mês</h3><dl class="rl">
  <div class="l"><dt>Faturado</dt><dd class="num">${brl(tot)}</dd></div>
@@ -1034,7 +1035,7 @@ function estoque(){
  return `<details class="pr"><summary><span><b>${esc(pr.nome)}</b><small>${pr.dur} min, ${pr.itens.length} insumos</small></span>
  <span class="sp">${pr.preco?`<div class="split"><i style="width:${Math.max(cp,4)}%;background:var(--amb)"></i><i style="width:${pc}%;background:var(--gr)">${brl0(l)}</i></div><span class="frase">De ${brl(pr.preco)}, <b>${brl(l)}</b> ficam para a clínica e ${brl(c)} pagam os insumos.</span>`:`<span class="frase">Não é cobrado. Custa ${brl(c)} em insumos por atendimento.</span>`}</span>
  <span class="pc2">${pr.preco?pc.toFixed(0)+'%':'—'}<small>margem</small></span></summary>
- <div class="bd"><label for="preco-${pr.id}">Preço cobrado (R$)<input type="number" min="0" step="5" id="preco-${pr.id}" data-preco="${pr.id}" value="${pr.preco}"></label>
+ <div class="bd"><label for="preco-${pr.id}">Preço cobrado (R$)<input type="text" inputmode="decimal" autocomplete="off" data-num id="preco-${pr.id}" data-preco="${pr.id}" value="${pr.preco}"></label>
  <div class="tw"><table><thead><tr><th>Insumo</th><th class="r">Usa</th><th class="r">Custo</th></tr></thead><tbody>${pr.itens.map(([id,q])=>{const i=INS(id);return `<tr><td>${esc(i.nome)}</td><td class="r num">${fq(q)} ${esc(i.un)}</td><td class="r num">${brl(i.custo*q)}</td></tr>`}).join('')}</tbody></table></div></div></details>`}).join('');
  const al=alertas(),val=S.db.ins.reduce((s,i)=>s+i.qtd*i.custo,0);
  return tab+(al.length?`<div class="alr">${al.map(([c,t,n,d])=>`<div class="${c}"><small>${t}</small><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div>`:'')+
@@ -1054,7 +1055,7 @@ function procs(){
   return tab+`<p class="mut sm" style="margin:-6px 0 14px;max-width:80ch">Valor de cada procedimento no particular e no que cada convênio paga. Mude o valor particular para ver a margem mudar. Um traço quer dizer que o convênio não cobre o procedimento.</p>
   <div class="bx tp"><div class="tw"><table><thead><tr><th>Procedimento</th><th class="r">Duração</th><th class="r">Insumos</th><th class="r">Particular</th>${cv.map(c=>`<th class="r">${esc(c.curto)}</th>`).join('')}<th class="r">Margem</th></tr></thead><tbody>
   ${S.db.procs.map(p=>{const c=custo(p),mg=p.preco?(p.preco-c)/p.preco*100:0;return `<tr><td><b>${esc(p.nome)}</b><small class="d">${p.itens.length} insumos</small></td><td class="r num">${p.dur} min</td><td class="r num mut">${brl(c)}</td>
-   <td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="5" id="tp-${p.id}" data-preco="${p.id}" value="${p.preco}" aria-label="Valor particular de ${esc(p.nome)}"></label></td>
+   <td class="r"><label class="pin"><span>R$</span><input type="text" inputmode="decimal" autocomplete="off" data-num id="tp-${p.id}" data-preco="${p.id}" value="${p.preco}" aria-label="Valor particular de ${esc(p.nome)}"></label></td>
    ${cv.map(k=>{const v=k.precos[p.id];return `<td class="r num">${v==null?'<span class="mut">—</span>':`${brl0(v)}<small class="d ${v-c<0?'neg':''}">sobra ${brl0(v-c)}</small>`}</td>`}).join('')}
    <td class="r"><span class="mgp ${mg<40?'w':''}">${p.preco?Math.round(mg)+'%':'grátis'}</span></td></tr>`}).join('')}</tbody></table></div></div>`;
  }
@@ -1087,13 +1088,13 @@ function painel(){
  <div class="kc"><small>Gasto com insumos</small><b class="num">${brl(cst)}</b><span>estoque parado: ${brl0(S.db.ins.reduce((s,i)=>s+i.qtd*i.custo,0))}</span></div></div>
  <div class="hoje"><header><h2>${HOJE===ymd(agora)?'Hoje':'Próximo dia útil'}</h2><span class="tag2">${cap(dLong(HOJE))}</span></header>
  <div class="wrap"><div class="vals"><div><small>Consultas</small><b class="num">${hj.length}</b></div><div><small>Confirmadas</small><b class="num" style="color:var(--gr-t)">+${hj.filter(a=>a.st==='confirmado').length}</b></div><div><small>A confirmar</small><b class="num" style="color:var(--amb-t)">${hj.filter(a=>a.st==='agendado').length}</b></div><div><small>Previsto no dia</small><b class="num">${brl(prev)}</b></div></div>
- <div class="conv"><small>Simular preço</small><div><select id="simProc" aria-label="Procedimento">${pcs.map(p=>`<option value="${p.id}" ${p===p0?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><label><input type="number" id="simPreco" min="0" step="5" value="${S.simPreco??p0.preco}" aria-label="Preço"><span>R$</span></label><span class="sw">⇄</span><output id="simOut">0%</output></div></div></div></div>
+ <div class="conv"><small>Simular preço</small><div><select id="simProc" aria-label="Procedimento">${pcs.map(p=>`<option value="${p.id}" ${p===p0?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><label><input type="text" inputmode="decimal" autocomplete="off" data-num id="simPreco" value="${S.simPreco??p0.preco}" aria-label="Preço"><span>R$</span></label><span class="sw">⇄</span><output id="simOut">0%</output></div></div></div></div>
  <div class="g2"><div class="bx"><div class="hd"><h2>Faturamento ao longo do mês</h2><span class="mut sm">um ponto a cada dia de atendimento</span></div><svg class="area" id="area" role="img" aria-label="Faturamento acumulado no mês"></svg></div>
  <div class="bx"><div class="hd"><h2>Atendimentos por procedimento</h2></div>${cats.map(([id,c])=>`<div class="catb"><span>${esc(PR(id).nome)}</span><div><i style="width:${c/n*100}%"></i></div><span class="num">${Math.round(c/n*100)}%</span></div>`).join('')}</div></div>
  <div class="mov"><h2>Últimos atendimentos</h2><div class="tw"><table><thead><tr><th>Situação</th><th>Atendimento</th><th class="r">Qtd</th><th class="r">Insumos</th><th class="r">Cobrado</th><th class="r">Lucro</th></tr></thead><tbody>
  ${ult.map(a=>{const p=P(a.pac),c=custo(PR(a.proc)),l=a.valor-c;return `<tr><td><span class="st ${a.pago?'ok':'w'}">${a.pago?'Pago':'Em aberto'}</span></td><td><b>${esc(p.nome)}</b><span class="tg"><span>${esc(PR(a.proc).nome)}</span><span>${esc(prim(T().profs[a.prof]))}</span></span></td><td class="r">1</td><td class="r num">${brl(c)}<small>${dShort(a.d)}</small></td><td class="r num">${brl(a.valor)}<small>${a.pago?esc(a.forma):'em aberto'}</small></td><td class="r num lc">+${brl(l)}<small>${Math.round(l/a.valor*100)}%</small></td></tr>`}).join('')}</tbody></table></div></div>`;
 }
-function simular(){const p=PR($('simProc')?.value);if(!p)return;const v=+$('simPreco').value||0,c=custo(p);$('simOut').textContent=v?Math.round((v-c)/v*100)+'%':'—';$('simOut').style.color=v-c<0?'var(--red-t)':''}
+function simular(){const p=PR($('simProc')?.value);if(!p)return;const v=numv($('simPreco').value)||0,c=custo(p);$('simOut').textContent=v?Math.round((v-c)/v*100)+'%':'—';$('simOut').style.color=v-c<0?'var(--red-t)':''}
 function desenhaArea(){
  const svg=$('area');if(!svg)return;
  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
@@ -1149,7 +1150,7 @@ function modalRemarcar(id){
 function modalPagar(id){
  const a=S.db.ags.find(x=>x.id===id);
  abrir(`<div class="mh"><span><h2>Registrar pagamento</h2><small>${esc(pacNome(P(a.pac)))}, ${esc(PR(a.proc).nome)}, ${dShort(a.d)}</small></span></div><form id="fPag" data-id="${id}">
- <label>Valor (R$)<input type="number" id="pValor" min="0" step="0.01" value="${a.valor}"></label>
+ <label>Valor (R$)<input type="text" inputmode="decimal" autocomplete="off" data-num id="pValor" value="${String(a.valor).replace('.',',')}"></label>
  <label>Forma de pagamento<select id="pForma">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></label>
  <div class="acts"><button class="btn g" type="submit">Registrar pagamento</button><button class="btn q" type="button" data-a="fechar">Voltar</button></div></form>`);
 }
@@ -1166,7 +1167,7 @@ function modalPac(){
 function modalEstoque(id,modo){
  const i=INS(id);
  abrir(`<div class="mh"><span><h2>${modo==='entrada'?'Entrada no estoque':'Contagem'}</h2><small>${esc(i.nome)}: hoje ${fq(i.qtd)} ${esc(i.un)}</small></span></div><form id="fEst" data-id="${id}" data-m="${modo}">
- <label>${modo==='entrada'?'Quantidade que chegou':'Quantidade contada na prateleira'} (${esc(i.un)})<input type="number" id="eQtd" min="0" step="1" required></label>
+ <label>${modo==='entrada'?'Quantidade que chegou':'Quantidade contada na prateleira'} (${esc(i.un)})<input type="text" inputmode="decimal" autocomplete="off" data-num id="eQtd" required></label>
  ${modo==='entrada'?`<label>Validade do lote<input type="date" id="eVal" value="${i.val}"></label>`:''}
  <div class="acts"><button class="btn g" type="submit">${modo==='entrada'?'Registrar entrada':'Salvar contagem'}</button><button class="btn q" type="button" data-a="fechar">Voltar</button></div></form>`);
 }
@@ -1177,7 +1178,7 @@ const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',a
 function render(keep){
  nav();$('tipo').value=S.tipo;const t=TIT[S.tela];$('titulo').textContent=typeof t==='function'?t():t;
  const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]();$('main').scrollTop=keep?st:0;
- roArea.disconnect();const ar=$('area');if(ar){roArea.observe(ar);desenhaArea()}simular();
+ if(S.raw)for(const k in S.raw){const el=$(k);if(el)el.value=S.raw[k]}roArea.disconnect();const ar=$('area');if(ar){roArea.observe(ar);desenhaArea()}simular();
 }
 
 // ---------- ações ----------
@@ -1206,7 +1207,7 @@ document.addEventListener('click',e=>{
   case 'remarcar':modalRemarcar(v);return;
   case 'pagar':modalPagar(v);return;
   case 'gdel':S.db.gastos=S.db.gastos.filter(g=>g.id!==v);break;
-  case 'gadd':{const n=$('gNome').value.trim(),val=Math.max(0,+$('gVal').value||0);if(!n){$('gNome').focus();toast('Escreva o nome do gasto.');return}S.db.gastos.push({id:'g'+Date.now(),nome:n,cat:$('gCat').value,valor:val});toast(`${n} adicionado aos gastos.`);break}
+  case 'gadd':{const n=$('gNome').value.trim(),val=Math.max(0,numv($('gVal').value)||0);if(!n){$('gNome').focus();toast('Escreva o nome do gasto.');return}S.db.gastos.push({id:'g'+Date.now(),nome:n,cat:$('gCat').value,valor:val});toast(`${n} adicionado aos gastos.`);break}
   case 'novopac':modalPac();return;
   case 'entrada':case 'contagem':modalEstoque(v,a);return;
   case 'fechar':case 'fora':fechar();return;
@@ -1232,21 +1233,22 @@ document.addEventListener('submit',e=>{
   const ch=S.db.ags.find(x=>x!==a&&x.d===d&&x.prof===prof&&x.st!=='cancelado'&&t<x.t+x.dur&&x.t<t+a.dur);
   if(ch){toast(`Horário ocupado: ${hm(ch.t)}. Escolha outro.`);return}
   Object.assign(a,{d,t,prof,st:'agendado'});S.dia=d;S.cal=d.slice(0,7);toast(`Remarcada para ${dShort(d)} às ${hm(t)}.`);}
- if(f.id==='fPag'){const a=S.db.ags.find(x=>x.id===f.dataset.id);a.valor=Math.max(0,+$('pValor').value||0);a.pago=true;a.forma=$('pForma').value;toast('Pagamento registrado.');}
+ if(f.id==='fPag'){const a=S.db.ags.find(x=>x.id===f.dataset.id);a.valor=Math.max(0,numv($('pValor').value)||0);a.pago=true;a.forma=$('pForma').value;toast('Pagamento registrado.');}
  if(f.id==='fPac'){const nome=$('cNome').value.trim();if(!nome)return;
   const p={id:'p'+Date.now(),nome,tel:$('cTel').value.trim()||'Não informado'};
   if(vet())Object.assign(p,{esp:$('cEsp').value,raca:$('cRaca').value.trim()||'SRD',tutor:$('cTutor').value.trim()});else p.conv=$('cConv').value;
   S.db.pac.push(p);S.pacSel=p.id;S.busca='';toast('Cadastro salvo.');}
- if(f.id==='fEst'){const i=INS(f.dataset.id),q=+$('eQtd').value;if(!(q>=0))return;
+ if(f.id==='fEst'){const i=INS(f.dataset.id),q=numv($('eQtd').value);if(!(q>=0))return;
   if(f.dataset.m==='entrada'){i.qtd+=q;const v=$('eVal').value;if(v)i.val=v;toast(`Entrada de ${q} ${i.un} registrada.`)}else{const dif=q-i.qtd;i.qtd=q;toast(`Contagem salva: ${dif>=0?'+':''}${fq(dif)} ${i.un} em relação ao sistema.`)}}
  fechar();render(true);
 });
 document.addEventListener('input',e=>{
+ if(e.target.matches&&e.target.matches('[data-num]')){const el=e.target,p=el.selectionStart,v=el.value;let o='',sep=false,rm=0;for(let k=0;k<v.length;k++){const ch=v[k];if(ch>='0'&&ch<='9')o+=ch;else if(ch===','&&!sep&&el.id!=='eQtd'){o+=',';sep=true}else if(k<p)rm++}if(o!==v){el.value=o;try{el.setSelectionRange(p-rm,p-rm)}catch(_){}}}
  if(e.target.id==='simPreco'){S.simPreco=e.target.value;simular()}
  if(e.target.id==='busca'){S.busca=e.target.value;const pos=e.target.selectionStart;render(true);const b=$('busca');b.focus();b.setSelectionRange(pos,pos)}
- if(e.target.dataset.gasto){const g=S.db.gastos.find(x=>x.id===e.target.dataset.gasto);g.valor=Math.max(0,+e.target.value||0);const id=e.target.id,val=e.target.value;render(true);const el=$(id);el.focus();el.value=val}
- if(e.target.dataset.preco){const pr=PR(e.target.dataset.preco);pr.preco=Math.max(0,+e.target.value||0);const id=e.target.id,val=e.target.value;
-  const open=[...document.querySelectorAll('details.pr')].map(d=>d.open);render(true);document.querySelectorAll('details.pr').forEach((d,i)=>d.open=open[i]);const el=$(id);el.focus();el.value=val}
+ if(e.target.dataset.gasto||e.target.dataset.preco){const el0=e.target,id=el0.id,raw=el0.value,pos=el0.selectionStart;S.raw=S.raw||{};S.raw[id]=raw;const v=Math.max(0,numv(raw)||0);
+  if(el0.dataset.gasto)S.db.gastos.find(x=>x.id===el0.dataset.gasto).valor=v;else PR(el0.dataset.preco).preco=v;
+  const open=[...document.querySelectorAll('details.pr')].map(d=>d.open);render(true);document.querySelectorAll('details.pr').forEach((d,i)=>d.open=open[i]);const el=$(id);if(el){el.focus();el.value=raw;try{el.setSelectionRange(pos,pos)}catch(_){}}}
 });
 function aplicaTema(t){document.documentElement.dataset.tema=t;try{localStorage.setItem('tema',t)}catch(_){}const b=$('tema');b.innerHTML=ic(t==='claro'?'lua':'sol');b.setAttribute('aria-label',t==='claro'?'Usar tema escuro':'Usar tema claro');b.title=b.getAttribute('aria-label')}
 aplicaTema((()=>{try{return localStorage.getItem('tema')}catch(_){}})()||'escuro');
