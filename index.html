@@ -609,7 +609,7 @@ nav.side .lrow i:empty{display:none}
 --gr-t:#14804f;--gr-s:rgba(20,128,79,.12);--amb:#d99a1c;--amb-t:#9a6200;--amb-s:rgba(217,154,28,.14);
 --red:#d65252;--red-t:#b23a3a;--red-s:rgba(214,82,82,.12);--pe-t:#0b6a73;--pe-s:rgba(15,122,132,.12);
 --hov:#e1e6e4;--avb:#dbe2df;--avt:#34413f;--scr:#c3ccc9;--scr2:#adb8b4;--grid:#d6ddda}
-:root[data-tema=claro] .main{background:var(--card)}
+:root[data-tema=claro] .main{background:#e5e9e7}
 :root[data-tema=claro] body{background:#d9dedb}
 :root[data-tema=claro] nav.side,:root[data-tema=claro] nav.side button,:root[data-tema=claro] nav.side .lrow,:root[data-tema=claro] nav.side .sbusca,:root[data-tema=claro] .logo b,:root[data-tema=claro] nav.side .meses button{color:var(--ink)!important}
 :root[data-tema=claro] nav.side .plist2 span{color:var(--ink)}
@@ -618,6 +618,18 @@ nav.side .lrow i:empty{display:none}
 :root[data-tema=claro] .gauge i:not(.b):not(.w){background:#22a866}
 .tema{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--ln);background:var(--c2);color:var(--ink);border-radius:4px;cursor:pointer}
 .tema svg{width:18px;height:18px}
+
+/* v7: separação clara entre áreas, sem linha em excesso */
+:root:not([data-tema=claro]){--card:#1a1e1e;--ln:#2c3333;--c2:#1a1e1e}
+:root:not([data-tema=claro]) .main{background:#121414!important;border-color:#262c2c!important}
+:root[data-tema=claro]{--card:#f0f3f1;--ln:#c9d2ce}
+header.top{border-bottom:1px solid var(--ln)!important}
+.content>*+*{margin-top:0}
+.kpis,.hoje,.g2,.fin2,.graf2,.mov{margin-bottom:20px!important}
+.mov>h2,.agbar{margin-bottom:10px}
+/* menu: grupos separados por uma linha fina, itens sem linha */
+nav.side .stit{border-top:1px solid var(--ln);padding-top:14px;margin-top:10px!important}
+nav.side .tiles{margin-bottom:4px}
 </style>
 
 
