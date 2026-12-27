@@ -520,6 +520,14 @@ nav.side .meses button:hover{background:#1a1c1c}
 @media(max-width:860px){.g2{grid-template-columns:1fr!important}.catb{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em}}
 .catb{grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3em;margin-bottom:14px}
 .gauge i{background:var(--gr-t)}.gauge i.b{background:var(--red)}.gauge i.w{background:var(--amb)}
+
+/* procedimentos e convênios */
+.tp td{vertical-align:middle}.tp small.d{display:block;font-size:11px;color:var(--mut);font-weight:400}.tp small.d.neg{color:var(--red)}
+.pin{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--ln);border-radius:8px;padding:0 8px;background:#151616}
+.pin span{font-size:11px;color:var(--mut)}.pin input{width:64px;border:0;background:none;min-height:30px;padding:0;text-align:right;color:var(--tx)}
+.mgp{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(61,220,151,.12);color:var(--gr-t)}.mgp.w{background:rgba(245,185,58,.12);color:var(--amb)}
+.kc .rp{margin-top:10px;max-width:100%;white-space:normal}.kc.hl .rp{background:rgba(255,255,255,.15);border-color:transparent;color:#fff}
+.kc span{display:block}.kc span+span{margin-top:2px}
 </style>
 
 
@@ -558,6 +566,8 @@ const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+M
 
 
 const IC={
+procs:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+conv:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
 agenda:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 pacientes:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
 financeiro:'<path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
@@ -647,7 +657,17 @@ function gerar(tipo){
 
 // ---------- estado ----------
 let S;
-const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',db:gerar(tipo)});
+const CONVS=[{id:'c1',nome:'Convênio Exemplo Saúde',curto:'Exemplo Saúde',pct:.62,prazo:30,nao:[]},{id:'c2',nome:'Plano Exemplo Vida',curto:'Exemplo Vida',pct:.7,prazo:45,nao:[1]},{id:'c3',nome:'Plano Exemplo Família',curto:'Exemplo Família',pct:.55,prazo:60,nao:[1,3]}];
+function prepConv(db){
+ const r5=v=>Math.round(v/5)*5;
+ db.convs=CONVS.map(c=>({...c,precos:Object.fromEntries(db.procs.map((p,i)=>[p.id,c.nao.includes(i)||!p.preco?null:r5(p.preco*c.pct)]))}));
+ db.pac.forEach(p=>{const n=+p.id.slice(1);p.conv=n%4===1?CONVS[0].nome:n%6===3?CONVS[1].nome:n%9===5?CONVS[2].nome:'Particular'});
+ const mes=HOJE.slice(0,7);
+ db.ags.forEach(a=>{const p=db.pac.find(x=>x.id===a.pac),c=db.convs.find(x=>x.nome===p.conv);if(!c||!a.valor)return;const v=c.precos[a.proc];if(v==null)return;
+  a.conv=c.id;a.valor=v;if(a.st==='realizado'){const velho=a.d.slice(0,7)<mes;a.pago=velho;a.forma=velho?'Convênio':''}});
+ return db;
+}
+const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',db:prepConv(gerar(tipo))});
 const T=()=>TIPOS[S.tipo];
 const P=id=>S.db.pac.find(p=>p.id===id);
 const PR=id=>S.db.procs.find(p=>p.id===id);
@@ -663,7 +683,7 @@ const prim=n=>n.replace(/^Dra?\. /,'');
 
 // trevos de 5 folhas espalhados, pequenos e grandes
 // ---------- menu ----------
-const TELAS=[['painel','Início'],['agenda','Agenda'],['pacientes','Pacientes'],['financeiro','Caixa'],['estoque','Estoque']];
+const TELAS=[['painel','Início'],['agenda','Agenda'],['pacientes','Pacientes'],['financeiro','Caixa'],['estoque','Estoque'],['procs','Preços']];
 const CORP=['var(--ind)','var(--amb)','var(--blue)'];
 function nav(){
  const prox=S.db.ags.filter(a=>(a.st==='agendado'||a.st==='confirmado')&&!passou(a.d,a.t)).sort((a,b)=>(a.d+hm(a.t)).localeCompare(b.d+hm(b.t))).slice(0,6);
@@ -675,8 +695,10 @@ function nav(){
  const tiles=TELAS;
  $('nav').innerHTML=`<div class="logo"><i>C</i><b>Clínica Exemplo</b><em>${({odonto:'ODONTO',vet:'VET',estetica:'ESTÉTICA',fisio:'FISIO'})[S.tipo]}</em><span class="col">${ic('painelL')}</span></div>
  <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente<kbd>Ctrl K</kbd></button>
- <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
+ <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'||id==='procs'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
  <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':'ok'}" title="${al?al+' alertas':'Tudo em ordem'}"></i></button>
+ <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
+ <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i class="${S.db.ags.some(a=>a.conv&&!a.pago&&a.st==='realizado')?'w':'ok'}" title="Repasses a receber"></i></button>
  <button class="lrow" data-a="margem">${ic('margem')}Custo e margem<i class="ok"></i></button>
  <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i class="${sum?'w':''}" title="${sum} pacientes"></i></button>
  <div class="stit">Meses</div>
@@ -802,10 +824,10 @@ function financeiro(){
  const m=S.mes,[y,mm]=m.split('-').map(Number),all=doMes(m);
  const tot=all.reduce((s,a)=>s+a.valor,0),pend=all.filter(a=>!a.pago),aRec=pend.reduce((s,a)=>s+a.valor,0);
  const cst=all.reduce((s,a)=>s+custo(PR(a.proc)),0);
- const forma=FORMAS.map(f=>[f,all.filter(a=>a.pago&&a.forma===f).reduce((s,a)=>s+a.valor,0)]);
+ const forma=[...FORMAS,'Convênio'].map(f=>[f,all.filter(a=>a.pago&&a.forma===f).reduce((s,a)=>s+a.valor,0)]).filter(([f,v])=>f!=='Convênio'||v);
  const prof=T().profs.map((p,i)=>[p,all.filter(a=>a.prof===i).reduce((s,a)=>s+a.valor,0)]);
  const cores=['var(--ind)','var(--blue)'];
- const devem=pend.sort((a,b)=>a.d.localeCompare(b.d));
+ const devem=pend.filter(a=>!a.conv).sort((a,b)=>a.d.localeCompare(b.d));const convPend=pend.filter(a=>a.conv).reduce((s,a)=>s+a.valor,0);
  const rec=tot-aRec;
  return `<div class="agbar"><div class="dia"><h2>${cap(MESES[mm-1])} de ${y}</h2></div><button class="btn s" data-a="mes" data-v="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="btn s" data-a="mes" data-v="1" aria-label="Próximo mês">${ic('dir')}</button></div>
  <div class="kpis">
@@ -816,11 +838,11 @@ function financeiro(){
  <div class="fin2">
  <div class="bx"><div class="hd"><h2>Fechamento do mês</h2><span class="mut sm">por forma de pagamento</span></div><dl class="rl">
  ${forma.map(([f,v])=>`<div class="l"><dt>${f}</dt><dd class="num">${brl(v)}</dd></div>`).join('')}
- <div class="l ar"><dt>Ainda a receber</dt><dd class="num">${brl(aRec)}</dd></div>
+ <div class="l ar"><dt>A receber de pacientes</dt><dd class="num">${brl(aRec-convPend)}</dd></div>${convPend?`<div class="l ar"><dt>A receber de convênios</dt><dd class="num">${brl(convPend)}</dd></div>`:''}
  <div class="l"><dt>Custo dos insumos</dt><dd class="num">− ${brl(cst)}</dd></div>
  <div class="l tot"><dt>Faturado no mês</dt><dd class="num">${brl(tot)}</dd></div></dl>
  <h3 class="h3">Por profissional</h3><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div></div>
- <div class="bx devem"><div class="hd"><h2>Quem está devendo</h2><span class="mut sm">${pend.length} em aberto</span></div>${devem.slice(0,6).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
+ <div class="bx devem"><div class="hd"><h2>Quem está devendo</h2><span class="mut sm">${devem.length} em aberto</span></div>${devem.slice(0,6).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
  ${devem.length>6?`<p class="mut sm" style="margin-top:10px">E mais ${devem.length-6} em aberto.</p>`:''}</div></div>
  <div class="bx graf2"><div class="hd"><h2>Faturamento por dia</h2><span class="mut sm">fins de semana em tom mais claro</span></div>${grafDias(m)}</div>
  <details class="all"><summary>Ver todos os ${all.length} atendimentos do mês</summary><div class="tw"><table><thead><tr><th>Data</th><th>${vet()?'Animal':'Paciente'}</th><th>Procedimento</th><th>Profissional</th><th class="r">Valor</th><th>Pagamento</th></tr></thead><tbody>
@@ -852,6 +874,29 @@ function estoque(){
  <span><div class="gauge"><i class="${cl}" style="width:${w}%"></i><u style="left:33.3%" title="Mínimo"></u></div><div class="gq"><span><b class="num">${fq(i.qtd)}</b> ${esc(i.un)}</span><span>mínimo ${i.min}</span></div></span>
  <span class="vl ${dv<=15?'b':dv<=30?'w':''}">${dv<=30?`Vence em ${dv} dias`:`Validade ${dShort(i.val).slice(3)}`}</span>
  <span class="acts"><button class="btn s" data-a="entrada" data-v="${i.id}">Entrada</button><button class="btn s q" data-a="contagem" data-v="${i.id}">Contar</button></span></div>`}).join('')}</div>`;
+}
+
+// ---------- procedimentos e convênios ----------
+function procs(){
+ const tab=`<div class="tabs"><button data-a="ptab" data-v="tab" class="${S.procTab==='tab'?'on':''}">Tabela de valores</button><button data-a="ptab" data-v="conv" class="${S.procTab==='conv'?'on':''}">Convênios</button></div>`;
+ const cv=S.db.convs;
+ if(S.procTab!=='conv'){
+  return tab+`<p class="mut sm" style="margin:-6px 0 14px;max-width:80ch">Valor de cada procedimento no particular e no que cada convênio paga. Mude o valor particular para ver a margem mudar. Um traço quer dizer que o convênio não cobre o procedimento.</p>
+  <div class="bx tp"><div class="tw"><table><thead><tr><th>Procedimento</th><th class="r">Duração</th><th class="r">Insumos</th><th class="r">Particular</th>${cv.map(c=>`<th class="r">${esc(c.curto)}</th>`).join('')}<th class="r">Margem</th></tr></thead><tbody>
+  ${S.db.procs.map(p=>{const c=custo(p),mg=p.preco?(p.preco-c)/p.preco*100:0;return `<tr><td><b>${esc(p.nome)}</b><small class="d">${p.itens.length} insumos</small></td><td class="r num">${p.dur} min</td><td class="r num mut">${brl(c)}</td>
+   <td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="5" id="tp-${p.id}" data-preco="${p.id}" value="${p.preco}" aria-label="Valor particular de ${esc(p.nome)}"></label></td>
+   ${cv.map(k=>{const v=k.precos[p.id];return `<td class="r num">${v==null?'<span class="mut">—</span>':`${brl0(v)}<small class="d ${v-c<0?'neg':''}">sobra ${brl0(v-c)}</small>`}</td>`}).join('')}
+   <td class="r"><span class="mgp ${mg<40?'w':''}">${p.preco?Math.round(mg)+'%':'grátis'}</span></td></tr>`}).join('')}</tbody></table></div></div>`;
+ }
+ const pend=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').sort((a,b)=>a.d.localeCompare(b.d));
+ const fim=HOJE.slice(0,7)+'-'+pad(new Date(+HOJE.slice(0,4),+HOJE.slice(5,7),0).getDate());
+ const addD=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return ymd(x)};
+ return tab+`<div class="kpis">${cv.map((c,i)=>{const pp=pend.filter(a=>a.conv===c.id),v=pp.reduce((s,a)=>s+a.valor,0),np=S.db.pac.filter(p=>p.conv===c.nome).length;
+  return `<div class="kc ${i===0?'hl':''}"><small>${esc(c.nome)}</small><b class="num">${brl(v)}</b><span>${pp.length} atendimentos a receber, ${np} pacientes</span><span>paga ${Math.round(c.pct*100)}% da tabela, repasse em ${c.prazo} dias</span>${pp.length?`<button class="btn s rp" data-a="repasse" data-v="${c.id}">Repasse recebido</button>`:''}</div>`}).join('')}
+  <div class="kc"><small>Particular</small><b class="num">${S.db.pac.filter(p=>p.conv==='Particular').length} pacientes</b><span>pagam o valor cheio da tabela</span></div></div>
+  <div class="bx"><div class="hd"><h2>Aguardando repasse dos convênios</h2><span class="mut sm">${pend.length} atendimentos de ${MESES[+HOJE.slice(5,7)-1]}</span></div>
+  ${pend.length?`<div class="tw"><table><thead><tr><th>Data</th><th>${vet()?'Animal':'Paciente'}</th><th>Procedimento</th><th>Convênio</th><th class="r">Valor</th><th class="r">Previsão</th></tr></thead><tbody>
+  ${pend.slice(0,40).map(a=>{const c=cv.find(x=>x.id===a.conv);return `<tr><td class="num">${dShort(a.d).slice(0,5)}</td><td>${esc(P(a.pac).nome)}</td><td>${esc(PR(a.proc).nome)}</td><td><span class="pill agendado">${esc(c.curto)}</span></td><td class="r num">${brl(a.valor)}</td><td class="r num mut">${dShort(addD(fim,c.prazo))}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Nenhum repasse pendente. Tudo recebido.</p>'}</div>`;
 }
 
 // ---------- resumo ----------
@@ -957,8 +1002,8 @@ function modalEstoque(id,modo){
 }
 
 // ---------- desenhar ----------
-const TELA={agenda,pacientes,financeiro,estoque,painel};
-const TIT={agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início'};
+const TELA={agenda,pacientes,financeiro,estoque,painel,procs};
+const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início'};
 function render(keep){
  nav();$('tipo').value=S.tipo;const t=TIT[S.tela];$('titulo').textContent=typeof t==='function'?t():t;
  const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]();$('main').scrollTop=keep?st:0;
@@ -981,6 +1026,9 @@ document.addEventListener('click',e=>{
   case 'cal':{const[y,m]=S.cal.split('-').map(Number),d=new Date(y,m-1+ +v,1);S.cal=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;break}
   case 'prof':S.prof=+v;break;
   case 'margem':S.tela='estoque';S.estTab='proc';keep=false;break;
+  case 'procs':S.tela='procs';S.procTab=v;keep=false;try{history.replaceState(null,'','#procs')}catch(_){}break;
+  case 'ptab':S.procTab=v;break;
+  case 'repasse':{const c=S.db.convs.find(x=>x.id===v);S.db.ags.forEach(a=>{if(a.conv===v&&!a.pago&&a.st==='realizado'){a.pago=true;a.forma='Convênio'}});toast(`Repasse do ${c.nome} marcado como recebido.`);break}
   case 'vermes':S.tela='financeiro';S.mes=v;keep=false;break;
   case 'buscar':S.tela='pacientes';render();{const b=$('busca');b&&b.focus()}return;
   case 'nova':modalNova({t:b.dataset.t?+b.dataset.t:undefined,p:b.dataset.p?+b.dataset.p:undefined,pac:b.dataset.pac,d:S.tela==='agenda'?S.dia:HOJE});return;
