@@ -759,20 +759,14 @@ body.sem-login .app{grid-template-columns:1fr!important}
 @media print{body *{visibility:hidden}.copia,.copia *{visibility:visible}.copia{position:absolute;left:0;top:0;width:100%;color:#000}.copia .acts{display:none}}
 @media(max-width:860px){nav.side .quem{display:none!important}.guarda{flex-direction:column;align-items:stretch}}
 @media(max-width:860px){p.demo{display:block!important}header.top .demo{display:none!important}}
-/* v12: celular do agendamento mais discreto, segue o tema */
-.fone{background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:14px;box-shadow:none}
-.ftop{background:var(--sf);color:var(--ink);border-bottom:1px solid var(--ln);padding:14px 16px}
-.ftop i{background:var(--ind);color:#fff}.ftop small{color:var(--mut);opacity:1}
-.fbody h3{color:var(--ink)}
-.och button,.odias button,.ohr button{background:transparent;color:var(--ink);border:1px solid var(--ln);border-radius:6px}
-.och button:hover,.odias button:hover,.ohr button:hover{background:var(--hov)}
-.och small,.odias small{color:var(--mut)}
-.och button.on,.odias button.on,.ohr button.on{background:var(--ind-s);border-color:var(--ind);color:var(--ink)}
-.och button.on small,.odias button.on small{color:var(--mut)}
-.odados label{color:var(--mut)}.odados input{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:6px}
-.fone .demo{background:var(--amb-s);color:var(--amb-t)}.oaviso{color:var(--mut)}.fone .lnk{color:var(--ind)}
-.fone .btn:not(.g){background:transparent;color:var(--ind);border:1px solid var(--ln)}
-.okp svg{color:var(--gr-t)}
+/* v12: só a moldura do celular mais fina */
+.fone{border:1px solid var(--ln);border-radius:16px;box-shadow:none}
+/* v13: rodapé */
+.rod2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:18px -22px -40px;padding:26px 22px;background:var(--side);border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.rod2 h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}.rod2 p{margin:0 0 3px}
+.rl2{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.rl2 button{font:inherit;background:none;border:0;padding:0;color:var(--mut);cursor:pointer;text-align:right}.rl2 button:hover{color:var(--ink);text-decoration:underline}
+.rcp{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;font-size:12px}.rcp i{font-style:normal;width:20px;height:20px;border-radius:5px;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+@media(max-width:860px){.rod2{grid-template-columns:1fr;margin:18px -16px -30px;padding:22px 16px 30px}.rl2{align-items:flex-start}.rl2 button{text-align:left}}
 </style>
 
 
@@ -951,9 +945,9 @@ const CONS={odonto:['CRO-SP 41.207','CRO-SP 58.913'],vet:['CRMV-SP 22.614','CRMV
 
 // ---------- perfis e acesso (demonstração) ----------
 const PERFIS={
- dono:{rot:'Dono da clínica',quem:()=>T().profs[0],prof:0,telas:['painel','agenda','pacientes','financeiro','estoque','procs','online','priv','acessos'],pront:true,inicio:'painel',desc:'Vê tudo: caixa, comissões, preços e o registro de acessos.'},
- prof:{rot:'Profissional',quem:()=>T().profs[1],prof:1,telas:['agenda','pacientes','online','priv'],pront:true,inicio:'agenda',desc:'Vê a agenda, os pacientes e o prontuário. Não vê o caixa nem os preços.'},
- recep:{rot:'Recepção',quem:()=>'Carla Nunes',prof:null,telas:['agenda','pacientes','estoque','online','priv'],pront:false,inicio:'agenda',desc:'Marca consultas, cadastra pacientes e faz orçamentos. Não abre o prontuário nem o caixa.'}};
+ dono:{rot:'Dono da clínica',quem:()=>T().profs[0],prof:0,telas:['painel','agenda','pacientes','financeiro','estoque','procs','online','priv','termos','acessos'],pront:true,inicio:'painel',desc:'Vê tudo: caixa, comissões, preços e o registro de acessos.'},
+ prof:{rot:'Profissional',quem:()=>T().profs[1],prof:1,telas:['agenda','pacientes','online','priv','termos'],pront:true,inicio:'agenda',desc:'Vê a agenda, os pacientes e o prontuário. Não vê o caixa nem os preços.'},
+ recep:{rot:'Recepção',quem:()=>'Carla Nunes',prof:null,telas:['agenda','pacientes','estoque','online','priv','termos'],pront:false,inicio:'agenda',desc:'Marca consultas, cadastra pacientes e faz orçamentos. Não abre o prontuário nem o caixa.'}};
 const PF=()=>PERFIS[S.user];
 const ini=n=>n.replace(/^Dra?\.\s*/,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const pode=t=>!!S.user&&PF().telas.includes(t);
@@ -1408,8 +1402,8 @@ function modalEstoque(id,modo){
 }
 
 // ---------- desenhar ----------
-const TELA={agenda,pacientes,financeiro,estoque,painel,procs,online,priv,acessos};
-const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início',online:'Agendamento online',priv:'Privacidade',acessos:'Registro de acessos'};
+const TELA={agenda,pacientes,financeiro,estoque,painel,procs,online,priv,termos,acessos};
+const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início',online:'Agendamento online',priv:'Privacidade',termos:'Termos de uso',acessos:'Registro de acessos'};
 
 // ---------- agendamento online ----------
 const FERIADO=d=>['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].includes(d.slice(5));
@@ -1436,13 +1430,17 @@ function online(){
  ${peds.length?peds.map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.nome+' de '+(p.tutor||'').split(' ')[0]:p.nome)}</b><small>${esc(PR(a.proc).nome)}, ${dShort(a.d).slice(0,5)} às ${hm(a.t)}, ${esc(prim(T().profs[a.prof]))}</small></div>${a.st==='agendado'?`<button class="btn s g" data-a="st" data-v="confirmado" data-id="${a.id}">Confirmar</button>`:`<span class="pill confirmado">Confirmado</span>`}<button class="btn s" data-a="ver" data-v="${a.id}">Ver</button></div>`}).join(''):'<p class="mut">Nenhum pedido ainda. Teste marcando um horário no celular ao lado.</p>'}
  <p class="mut sm" style="margin-top:14px">O paciente só vê os horários livres, nunca o nome de quem já está marcado. A página pede apenas nome, telefone, serviço e horário.</p></div></div>`;
 }
+function termos(){return `<article class="priv bx"><h2>Termos de uso</h2><p>O texto dos termos de uso está sendo preparado e entra aqui em breve.</p><p>Enquanto isso, vale o aviso: este site é uma demonstração com dados fictícios. Não use dados reais de pacientes.</p></article>`}
 function priv(){return `<article class="priv bx"><h2>Privacidade nesta demonstração</h2><p>Atualizado em 27 de dezembro de 2026.</p><p><b>Isto é uma demonstração.</b> As clínicas, os pacientes, os profissionais e os valores que aparecem aqui são fictícios. Este site não atende pacientes e não marca consultas de verdade.</p><p><b>Não digite dados reais.</b> Use nomes e telefones inventados para testar. Não coloque informações de saúde, documentos ou contatos de pessoas de verdade.</p><p><b>O que acontece com o que você digita.</b> O que você digita fica apenas na página aberta no seu navegador. Não enviamos nem guardamos essas informações, e elas somem quando você recarrega ou fecha a página.</p><p><b>O que fica salvo no seu aparelho.</b> Só a sua escolha entre tema claro e escuro. Você pode apagá-la limpando os dados do site no navegador. Não usamos cookies, anúncios nem ferramentas que acompanham sua navegação.</p><p><b>Serviços de outras empresas.</b> O site fica hospedado no GitHub, que registra o endereço IP de quem visita, por segurança. As letras do site são carregadas do Google, que também recebe o seu endereço IP. Essas empresas seguem as próprias políticas de privacidade e podem tratar esses dados fora do Brasil.</p><p><b>Seus direitos.</b> A Lei Geral de Proteção de Dados (LGPD) garante a você o direito de saber se há dados seus, ver, corrigir e pedir a exclusão deles. Se achar que esse direito não foi respeitado, você também pode procurar a Autoridade Nacional de Proteção de Dados, em gov.br/anpd.</p><p><b>Contato.</b> Responsável: Demonstração. E-mail: demonstracao@example.com. Este é um endereço de exemplo e não recebe mensagens. Para falar com alguém, procure a pessoa que apresentou esta demonstração a você.</p><p><b>Mudanças.</b> Se a demonstração passar a guardar dados, este texto será atualizado antes.</p></article>`}
 function render(keep){
  document.body.classList.toggle('sem-login',!S.user);
  if(!S.user){$('nav').innerHTML='';$('main').innerHTML=login();$('titulo').textContent='Entrar';return}
  if(!pode(S.tela))S.tela=PF().inicio;
  nav();$('tipo').value=S.tipo;const t=TIT[S.tela];$('titulo').textContent=typeof t==='function'?t():t;
- const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]()+`<footer class="rod"><span>Entrou como <b>${esc(PF().quem())}</b>, ${PF().rot.toLowerCase()}.</span> <button data-a="sair">Trocar perfil</button> <span>Demonstração com dados fictícios. Nada do que você digita é enviado ou guardado.</span> <button data-a="tela" data-v="online">Página de agendamento online</button> <button data-a="tela" data-v="priv">Privacidade</button></footer>`;$('main').scrollTop=keep?st:0;
+ const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]()+`<footer class="rod"><span>Entrou como <b>${esc(PF().quem())}</b>, ${PF().rot.toLowerCase()}.</span> <button data-a="sair">Trocar perfil</button> <span>Demonstração com dados fictícios. Nada do que você digita é enviado ou guardado.</span></footer><footer class="rod2"><div class="rc"><h4>Contato</h4><p>Razão social: Clínica Exemplo Ltda. (fictícia)</p><p>CNPJ: 00.000.000/0000-00</p><p>E-mail: demonstracao@example.com</p><p>Telefone: (11) 0000-0000</p></div>
+<div class="rc"><h4>Endereço</h4><p>Rua Exemplo, 100</p><p>São Paulo/SP</p><p>CEP: 00000-000</p><p>Brasil</p></div>
+<div class="rc rl2"><button data-a="tela" data-v="priv">Política de privacidade</button><button data-a="tela" data-v="termos">Termos de uso</button><button data-a="tela" data-v="online">Agendar consulta online</button>
+<div class="rcp"><i>C</i><span>© 2026 Clínica Exemplo. Demonstração com dados fictícios.</span></div></div></footer>`;$('main').scrollTop=keep?st:0;
  if(S.raw)for(const k in S.raw){const el=$(k);if(el)el.value=S.raw[k]}roArea.disconnect();const ar=$('area');if(ar){roArea.observe(ar);desenhaArea()}simular();
 }
 
