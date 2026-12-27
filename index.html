@@ -640,6 +640,38 @@ nav.side .grp .meses,nav.side .grp .plist2{margin:0}
 :root{--grp:#171a1a}
 :root[data-tema=claro]{--grp:#dde2df}
 @media(max-width:860px){nav.side .grp{display:contents}nav.side .gt{display:none}}
+
+/* gastos da clínica */
+.gst{margin-bottom:20px}
+.gw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:24px;align-items:start}
+.gt2{width:100%;border-collapse:collapse;font-size:13px}
+.gt2 th{font-size:12px;font-weight:500;color:var(--mut);text-align:left;padding:0 8px 8px}
+.gt2 td{padding:6px 8px;border-top:1px solid var(--ln)}
+.gt2 .r{text-align:right}
+.gt2 .pin input{width:70px}
+.gx{background:none;border:0;color:var(--mut);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:4px}.gx:hover{color:var(--red-t);background:var(--red-s)}
+.gnovo input:not([type=number]),.gnovo select{width:100%;min-height:32px;padding:0 8px;font-size:13px;background:var(--c2);border:1px solid var(--ln);color:var(--ink)}
+.conta{background:var(--c2);border:1px solid var(--ln);border-radius:6px;padding:14px 16px}
+.conta h3{font-size:14px;margin:0 0 6px}
+.est{font-size:13px;color:var(--mut);margin:10px 0 12px;line-height:1.5}.est b{color:var(--ink)}
+@media(max-width:1000px){.gw{grid-template-columns:1fr}}
+@media(max-width:600px){.gt2 th:nth-child(2),.gt2 td:nth-child(2){display:none}}
+
+/* tema claro com mais contraste entre fundo e cartões */
+:root[data-tema=claro]{--bg:#cdd5d1;--side:#c4ccc8;--card:#f1f3f2;--c2:#f1f3f2;--ln:#b8c3be;--grp:#b9c3be;--hov:#b3beb9;--avb:#d3dbd7;--sf:#d5dcd9;--grid:#d0d8d4}
+:root[data-tema=claro] body{background:#c4ccc8!important}
+:root[data-tema=claro] .main{background:#d6dcd9!important;border-color:#b8c3be!important}
+:root[data-tema=claro] .kc,:root[data-tema=claro] .bx,:root[data-tema=claro] .hoje,:root[data-tema=claro] .tl,:root[data-tema=claro] .ins,:root[data-tema=claro] .ficha,:root[data-tema=claro] .mini,:root[data-tema=claro] .tw{box-shadow:0 1px 2px rgba(30,50,45,.08)}
+:root[data-tema=claro] nav.side .tiles button:not(.on){background:#e6eae8}
+:root[data-tema=claro]{--bg:#bcc5c1;--side:#b4beb9;--grp:#a9b4af;--ln:#a5b1ab}
+:root[data-tema=claro] body{background:#b4beb9!important}
+:root[data-tema=claro] .main{background:#c8d0cc!important;border-color:#a5b1ab!important}
+:root[data-tema=claro] .kc:not(.hl),:root[data-tema=claro] .bx,:root[data-tema=claro] .hoje,:root[data-tema=claro] .tl,:root[data-tema=claro] .ins,:root[data-tema=claro] .ficha,:root[data-tema=claro] .mini,:root[data-tema=claro] .mov .tw{border:1px solid #9eaaa4!important}
+:root[data-tema=claro]{--card:#e2e5e4;--c2:#e2e5e4;--bg:#babfbd;--side:#b3b8b6;--grp:#a8aeab;--ln:#a3aaa7;--hov:#a9afac;--avb:#cfd4d2;--sf:#ccd1cf}
+:root[data-tema=claro] body{background:#b3b8b6!important}
+:root[data-tema=claro] .main{background:#c6cbc9!important}
+:root[data-tema=claro] nav.side .tiles button:not(.on){background:#d9dcdb}
+:root[data-tema=claro] nav.side .lrow i.w{color:#8a5600}
 </style>
 
 
@@ -781,7 +813,11 @@ function prepConv(db){
   a.conv=c.id;a.valor=v;if(a.st==='realizado'){const velho=a.d.slice(0,7)<mes;a.pago=velho;a.forma=velho?'Convênio':''}});
  return db;
 }
-const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',db:prepConv(gerar(tipo))});
+const GASTOS=[['Recepcionista','Funcionários',2200],['Auxiliar','Funcionários',2000],['Encargos dos funcionários','Funcionários',1500],['Aluguel da sala','Aluguel',3800],['Internet e telefone','Internet e telefone',190],['Luz e água','Contas da casa',520],['Parcela de equipamento','Equipamentos',1100],['Manutenção de equipamentos','Equipamentos',250],['Contador','Serviços',450],['Estacionamento','Outros',300]];
+const CATS=['Funcionários','Aluguel','Internet e telefone','Contas da casa','Equipamentos','Serviços','Outros'];
+const gastosIni=tipo=>{const f={odonto:1,vet:1,estetica:.9,fisio:.6}[tipo]||1;return GASTOS.map(([nome,cat,v],i)=>({id:'g'+i,nome,cat,valor:Math.round(v*f/10)*10}))};
+const gFix=()=>S.db.gastos.reduce((s,g)=>s+g.valor,0);
+const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',db:Object.assign(prepConv(gerar(tipo)),{gastos:gastosIni(tipo)})});
 const T=()=>TIPOS[S.tipo];
 const P=id=>S.db.pac.find(p=>p.id===id);
 const PR=id=>S.db.procs.find(p=>p.id===id);
@@ -942,10 +978,14 @@ function financeiro(){
  const prof=T().profs.map((p,i)=>[p,all.filter(a=>a.prof===i).reduce((s,a)=>s+a.valor,0)]);
  const cores=['var(--ind)','var(--blue)'];
  const devem=pend.filter(a=>!a.conv).sort((a,b)=>a.d.localeCompare(b.d));const convPend=pend.filter(a=>a.conv).reduce((s,a)=>s+a.valor,0);
- const rec=tot-aRec;
+ const rec=tot-aRec,gf=gFix(),sobra=tot-cst-gf;
+ const uteis=(a,b)=>{let n=0;for(let d=a;d<=b;d++){if(new Date(y,mm-1,d).getDay()!==0)n++}return n};
+ const nDias=new Date(y,mm,0).getDate(),atual=m===HOJE.slice(0,7),hd=+HOJE.slice(8,10);
+ const fat=atual?uteis(1,nDias)/Math.max(1,uteis(1,hd)):1,tP=Math.round(tot*fat),cP=Math.round(cst*fat),sP=tP-cP-gf;
+ const porCat=CATS.map(c=>[c,S.db.gastos.filter(g=>g.cat===c).reduce((s,g)=>s+g.valor,0)]).filter(x=>x[1]);
  return `<div class="agbar"><div class="dia"><h2>${cap(MESES[mm-1])} de ${y}</h2></div><button class="btn s" data-a="mes" data-v="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="btn s" data-a="mes" data-v="1" aria-label="Próximo mês">${ic('dir')}</button></div>
  <div class="kpis">
- <div class="kc hl"><small>Lucro do mês</small><b class="num">+${brl(tot-cst)}</b><span>faturado menos insumos</span></div>
+ <div class="kc hl"><small>Sobra para o dono</small><b class="num">${sobra<0?'−':'+'}${brl(Math.abs(sobra))}</b><span>depois de insumos e gastos fixos</span></div>
  <div class="kc"><small>Faturado</small><b class="num up">+${brl(tot)}</b><span>${all.length} atendimentos</span></div>
  <div class="kc"><small>Já recebido</small><b class="num">${brl(rec)}</b><span>${tot?Math.round(rec/tot*100):0}% do faturado</span></div>
  <div class="kc"><small>A receber</small><b class="num" style="color:var(--amb-t)">${brl(aRec)}</b><span>${pend.length} em aberto</span></div></div>
@@ -953,11 +993,23 @@ function financeiro(){
  <div class="bx"><div class="hd"><h2>Fechamento do mês</h2><span class="mut sm">por forma de pagamento</span></div><dl class="rl">
  ${forma.map(([f,v])=>`<div class="l"><dt>${f}</dt><dd class="num">${brl(v)}</dd></div>`).join('')}
  <div class="l ar"><dt>A receber de pacientes</dt><dd class="num">${brl(aRec-convPend)}</dd></div>${convPend?`<div class="l ar"><dt>A receber de convênios</dt><dd class="num">${brl(convPend)}</dd></div>`:''}
- <div class="l"><dt>Custo dos insumos</dt><dd class="num">− ${brl(cst)}</dd></div>
  <div class="l tot"><dt>Faturado no mês</dt><dd class="num">${brl(tot)}</dd></div></dl>
  <h3 class="h3">Por profissional</h3><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div></div>
  <div class="bx devem"><div class="hd"><h2>Quem está devendo</h2><span class="mut sm">${devem.length} em aberto</span></div>${devem.slice(0,6).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
  ${devem.length>6?`<p class="mut sm" style="margin-top:10px">E mais ${devem.length-6} em aberto.</p>`:''}</div></div>
+ <div class="bx gst"><div class="hd"><h2>Gastos da clínica</h2><span class="mut sm">valores por mês, mude à vontade</span></div>
+ <div class="gw"><div><table class="gt2"><thead><tr><th>Gasto</th><th>Tipo</th><th class="r">Por mês</th><th></th></tr></thead><tbody>
+ ${S.db.gastos.map(g=>`<tr><td>${esc(g.nome)}</td><td class="mut">${esc(g.cat)}</td><td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="10" id="gv-${g.id}" data-gasto="${g.id}" value="${g.valor}" aria-label="Valor de ${esc(g.nome)}"></label></td><td class="r"><button class="gx" data-a="gdel" data-v="${g.id}" aria-label="Tirar ${esc(g.nome)}" title="Tirar">×</button></td></tr>`).join('')}
+ <tr class="gnovo"><td><input id="gNome" placeholder="Novo gasto, ex.: Limpeza" aria-label="Nome do novo gasto"></td><td><select id="gCat" aria-label="Tipo do gasto">${CATS.map(c=>`<option ${c==='Outros'?'selected':''}>${c}</option>`).join('')}</select></td><td class="r"><label class="pin"><span>R$</span><input type="number" min="0" step="10" id="gVal" placeholder="0" aria-label="Valor do novo gasto"></label></td><td class="r"><button class="btn s" data-a="gadd">Adicionar</button></td></tr>
+ </tbody></table></div>
+ <div class="conta"><h3>Conta do mês</h3><dl class="rl">
+ <div class="l"><dt>Faturado</dt><dd class="num">${brl(tot)}</dd></div>
+ <div class="l"><dt>Insumos usados</dt><dd class="num">− ${brl(cst)}</dd></div>
+ <div class="l"><dt>Gastos fixos</dt><dd class="num">− ${brl(gf)}</dd></div>
+ <div class="l tot"><dt>Sobra para o dono</dt><dd class="num" style="${sobra<0?'color:var(--red-t)':''}">${sobra<0?'− ':''}${brl(Math.abs(sobra))}</dd></div></dl>
+ ${atual?`<p class="est">No ritmo atual, dezembro deve fechar com <b>${brl0(tP)}</b> faturados e sobrar cerca de <b>${brl0(sP)}</b> para o dono.</p>`:''}
+ <div class="split">${porCat.map(([c,v],i)=>`<i style="width:${v/gf*100}%;background:${['#0f7a84','#2f86c2','#5aa9a0','#d99a1c','#8a6fd1','#7a8b88','#b0685c'][CATS.indexOf(c)]}" title="${c}: ${brl(v)}"></i>`).join('')}</div>
+ <div class="leg2">${porCat.map(([c,v])=>`<span style="--c:${['#0f7a84','#2f86c2','#5aa9a0','#d99a1c','#8a6fd1','#7a8b88','#b0685c'][CATS.indexOf(c)]}">${c}: <b>${brl0(v)}</b></span>`).join('')}</div></div></div></div>
  <div class="bx graf2"><div class="hd"><h2>Faturamento por dia</h2><span class="mut sm">fins de semana em tom mais claro</span></div>${grafDias(m)}</div>
  <details class="all"><summary>Ver todos os ${all.length} atendimentos do mês</summary><div class="tw"><table><thead><tr><th>Data</th><th>${vet()?'Animal':'Paciente'}</th><th>Procedimento</th><th>Profissional</th><th class="r">Valor</th><th>Pagamento</th></tr></thead><tbody>
  ${all.sort((a,b)=>(b.d+hm(b.t)).localeCompare(a.d+hm(a.t))).map(a=>`<tr><td class="num">${dShort(a.d).slice(0,5)}</td><td>${esc(P(a.pac).nome)}</td><td>${esc(PR(a.proc).nome)}</td><td>${esc(prim(T().profs[a.prof]))}</td><td class="r num">${brl(a.valor)}</td><td>${a.pago?`<span class="pill ok">${esc(a.forma)}</span>`:`<span class="pill w">Em aberto</span>`}</td></tr>`).join('')}</tbody></table></div></details>`;
@@ -1025,7 +1077,7 @@ function painel(){
  const ult=S.db.ags.filter(a=>a.st==='realizado'&&a.valor>0).sort((a,b)=>(b.d+hm(b.t)).localeCompare(a.d+hm(a.t))).slice(0,8);
  const pcs=S.db.procs.filter(p=>p.preco>0),p0=PR(S.simProc)||pcs[0];
  return `<div class="kpis">
- <div class="kc hl"><small>Lucro no mês</small><b class="num">+${brl(tot-cst)}</b><span>${Math.round((tot-cst)/(tot||1)*100)}% de margem, ${all.length} atendimentos</span></div>
+ <div class="kc hl"><small>Sobra no mês</small><b class="num">${tot-cst-gFix()<0?'−':'+'}${brl(Math.abs(tot-cst-gFix()))}</b><span>depois de insumos e ${brl0(gFix())} de gastos fixos</span></div>
  <div class="kc"><small>Faturado em ${MESES[mm-1].slice(0,3)}</small><b class="num up">+${brl(tot)}</b><span>abrir o caixa do mês</span></div>
  <div class="kc"><small>A receber</small><b class="num">${brl(tot-rec)}</b><span>${pend.length} atendimentos em aberto</span></div>
  <div class="kc"><small>Gasto com insumos</small><b class="num">${brl(cst)}</b><span>estoque parado: ${brl0(S.db.ins.reduce((s,i)=>s+i.qtd*i.custo,0))}</span></div></div>
@@ -1149,6 +1201,8 @@ document.addEventListener('click',e=>{
   case 'ver':modalVer(v);return;
   case 'remarcar':modalRemarcar(v);return;
   case 'pagar':modalPagar(v);return;
+  case 'gdel':S.db.gastos=S.db.gastos.filter(g=>g.id!==v);break;
+  case 'gadd':{const n=$('gNome').value.trim(),val=Math.max(0,+$('gVal').value||0);if(!n){$('gNome').focus();toast('Escreva o nome do gasto.');return}S.db.gastos.push({id:'g'+Date.now(),nome:n,cat:$('gCat').value,valor:val});toast(`${n} adicionado aos gastos.`);break}
   case 'novopac':modalPac();return;
   case 'entrada':case 'contagem':modalEstoque(v,a);return;
   case 'fechar':case 'fora':fechar();return;
@@ -1186,6 +1240,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{
  if(e.target.id==='simPreco'){S.simPreco=e.target.value;simular()}
  if(e.target.id==='busca'){S.busca=e.target.value;const pos=e.target.selectionStart;render(true);const b=$('busca');b.focus();b.setSelectionRange(pos,pos)}
+ if(e.target.dataset.gasto){const g=S.db.gastos.find(x=>x.id===e.target.dataset.gasto);g.valor=Math.max(0,+e.target.value||0);const id=e.target.id,val=e.target.value;render(true);const el=$(id);el.focus();el.value=val}
  if(e.target.dataset.preco){const pr=PR(e.target.dataset.preco);pr.preco=Math.max(0,+e.target.value||0);const id=e.target.id,val=e.target.value;
   const open=[...document.querySelectorAll('details.pr')].map(d=>d.open);render(true);document.querySelectorAll('details.pr').forEach((d,i)=>d.open=open[i]);const el=$(id);el.focus();el.value=val}
 });
