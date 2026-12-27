@@ -676,6 +676,62 @@ nav.side .grp .meses,nav.side .grp .plist2{margin:0}
 /* campos numéricos sem setinhas: só digitando */
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* v9: orçamento, comissão, prontuário, online, privacidade */
+.ftab{padding:14px 24px 0}.ftab .tabs{margin-bottom:0}.ftab .tabs em{font-style:normal;font-size:11px;background:var(--amb-s);color:var(--amb-t);border-radius:999px;padding:0 6px;margin-left:4px}
+.pill.al{background:var(--red-s)!important;color:var(--red-t)!important}
+.md .baixa.al{background:var(--red-s);color:var(--red-t);font-weight:600}
+.demo{font-size:12.5px;color:var(--amb-t);background:var(--amb-s);border-radius:4px;padding:6px 10px;margin:0 0 12px}
+.onovo{border:1px dashed var(--ln);border-radius:6px;padding:14px;margin-bottom:6px}
+.oadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.oadd select{flex:1;min-width:180px}
+.pin.q input{width:44px}
+.ot{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px}.ot td{padding:7px 4px;border-bottom:1px solid var(--ln)}.ot .r{text-align:right}
+.ot .ds td{color:var(--mut)}.ot .tt td{font-weight:700;border-bottom:0}
+.ot .pin input{width:56px}
+.orc{background:var(--sf);border-radius:6px;padding:14px 16px;margin-bottom:10px}.orc .oh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.orc.recusado{opacity:.6}.orc .acts,.onovo .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cmt{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.cmt th{font-weight:500;color:var(--mut);text-align:left;padding:6px 4px;font-size:12.5px}.cmt td{padding:7px 4px;border-top:1px solid var(--ln)}.cmt .r{text-align:right}.cmt small{display:block;color:var(--mut);font-size:12px}.cmt .pin input{width:46px}.cmt .tt td{font-weight:600}
+.anam{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;margin-bottom:12px}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:4px 0}.ck input{width:16px;height:16px;accent-color:var(--ind)}
+.pront label:not(.ck){display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.pront .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pront input:not([type=checkbox]),.pront textarea,.onovo select{font:inherit;font-size:14px;color:var(--ink);background:var(--c2,var(--sf));border:1px solid var(--ln);border-radius:4px;padding:8px 10px;resize:vertical}
+.odg{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding-bottom:4px}.odr{display:grid;grid-template-columns:repeat(16,minmax(30px,1fr));gap:3px}
+.odr button:nth-child(8){margin-right:6px}
+.dte{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:3px 0;cursor:pointer;color:var(--mut);font:inherit;font-size:11px;border-radius:4px}
+.dte:hover{background:var(--hov)}
+.dte i,.dl i{display:block;width:22px;height:26px;border-radius:7px 7px 9px 9px;border:1.5px solid var(--mut);background:transparent}
+.dl i{width:12px;height:14px;border-radius:4px}
+.dte.carie i,.dl.carie i{background:var(--red);border-color:var(--red)}
+.dte.trat i,.dl.trat i{background:var(--amb);border-color:var(--amb)}
+.dte.rest i,.dl.rest i{background:var(--blue);border-color:var(--blue)}
+.dte.ext i,.dl.ext i{border-style:dashed;opacity:.45;background:repeating-linear-gradient(45deg,transparent 0 3px,var(--mut) 3px 4px)}
+.pront .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:8px}.dl{display:inline-flex;align-items:center;gap:6px}
+.ev{background:var(--sf);border-radius:6px;padding:12px 14px;margin-bottom:10px}.eh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.en{border-left:2px solid var(--ind);padding:2px 0 2px 10px;margin:8px 0}.en p{margin:0 0 3px;font-size:14px}.en small{color:var(--mut);font-size:12px}
+.enovo{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.enovo textarea{flex:1;margin:0}
+.who em.onl{font-style:normal;font-size:11px;font-weight:600;color:var(--blue);border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.onl{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;align-items:start}
+.olink{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;margin-bottom:14px}.olink svg{flex:none;width:20px;height:20px;color:var(--ind);margin-top:2px}.olink b{display:block;font-size:14px}.olink small{color:var(--mut);font-size:12.5px;line-height:1.45}
+.fone{background:#f4f6f5;color:#1d2624;border-radius:26px;border:8px solid #1a1f1e;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ftop{display:flex;gap:10px;align-items:center;padding:16px 16px 12px;background:#0f5f66;color:#fff}.ftop i{font-style:normal;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:700}.ftop b{display:block;font-size:15px}.ftop small{opacity:.8;font-size:12px}
+.fbody{padding:6px 16px 18px;min-height:380px}.fbody h3{font-size:14px;margin:16px 0 8px;color:#1d2624}
+.och{display:grid;gap:6px}.och button,.odias button,.ohr button{font:inherit;color:#1d2624;background:#fff;border:1px solid #cfd7d4;border-radius:8px;cursor:pointer;text-align:left}
+.och button{padding:9px 12px}.och b{display:block;font-size:14px;font-weight:600}.och small{color:#5d6b67;font-size:12px}
+.odias{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.odias button{text-align:center;padding:6px 0}.odias small{display:block;font-size:11px;color:#5d6b67;text-transform:capitalize}.odias b{font-size:16px}
+.ohr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.ohr button{text-align:center;padding:7px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.och button.on,.odias button.on,.ohr button.on{background:#0f5f66;border-color:#0f5f66;color:#fff}.och button.on small,.odias button.on small{color:#d4ecea}
+.odados label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#5d6b67;margin-bottom:8px}.odados input{font:inherit;font-size:14px;color:#1d2624;background:#fff;border:1px solid #cfd7d4;border-radius:8px;padding:9px 10px}
+.fone .demo{background:#fbefd6;color:#7a5200}.odados .btn{width:100%;justify-content:center}
+.okp{text-align:center;padding:40px 6px}.okp svg{width:40px;height:40px;color:#1f9d63}.okp h3{font-size:18px!important}.okp p{margin:6px 0}.okp .btn{margin-top:14px}
+.opeds .dv{grid-template-columns:auto 1fr auto auto}
+.rod{margin:28px 0 4px;padding-top:12px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rod button{font:inherit;background:none;border:0;color:var(--ind);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.priv{max-width:68ch;line-height:1.6}.priv h2{margin:0 0 10px}.priv p{margin:0 0 12px;font-size:15px}
+@media(max-width:900px){.onl{grid-template-columns:1fr}.pront .two{grid-template-columns:1fr}.ftab{padding:12px 16px 0}.enovo{flex-direction:column;align-items:stretch}}
+.fone .btn:not(.g){background:#fff;color:#0f5f66;border:1px solid #0f5f66}
+.ck{margin:0!important;flex-direction:row!important}.anam{gap:2px 14px}
+@media(max-width:600px){.cmt th:nth-child(2),.cmt td:nth-child(2){display:none}.orc .oh{flex-wrap:wrap}}
 </style>
 
 
@@ -716,6 +772,9 @@ const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+M
 const IC={
 sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
 lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+link:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/>',
+doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+escudo:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/>',
 procs:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
 conv:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
 agenda:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -821,8 +880,51 @@ const GASTOS=[['Aluguel da sala','Aluguel',3800],['Internet e telefone','Interne
 const CATS=['Funcionários','Aluguel','Internet e telefone','Contas da casa','Equipamentos','Serviços','Outros'];
 const gastosIni=tipo=>{const f={odonto:1,vet:1,estetica:.9,fisio:.6}[tipo]||1;return GASTOS.map(([nome,cat,v],i)=>({id:'g'+i,nome,cat,valor:Math.round(v*f/10)*10}))};
 const gFix=()=>S.db.gastos.reduce((s,g)=>s+g.valor,0);
-const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',db:Object.assign(prepConv(gerar(tipo)),{gastos:gastosIni(tipo)})});
+const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',fTab:'cons',orc:{pac:null,itens:[],desc:''},onl:{passo:1},db:extras(Object.assign(prepConv(gerar(tipo)),{gastos:gastosIni(tipo)}),tipo)});
 const T=()=>TIPOS[S.tipo];
+// ---------- orçamentos, comissão, prontuário, online (dados iniciais) ----------
+const ANAM={humano:['Alergia a remédio','Usa remédio todo dia','Pressão alta','Diabetes','Problema no coração','Gestante','Fumante'],vet:['Alergia a remédio','Usa remédio todo dia','Vacinas em dia','Castrado','Problema no coração']};
+const anamL=()=>vet()?ANAM.vet:ANAM.humano;
+const DST=[['','Sem registro'],['carie','Cárie'],['trat','Precisa tratar'],['rest','Restaurado'],['ext','Extraído']];
+const DENTES=[[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]];
+function extras(db,tipo){
+ const pagos=db.procs.filter(p=>p.preco>0),pk=i=>pagos[i%pagos.length].id,pc=db.pac;
+ db.com=[0,40];db.notas={};db.ncnt=db.ncnt||1;
+ const d1=addD(HOJE,-3),d2=addD(HOJE,-12),d3=addD(HOJE,-1);
+ db.orcs=[
+  {id:'o1',pac:pc[0].id,d:d1,itens:[{proc:pk(2),q:2},{proc:pk(0),q:1}],desc:5,st:'aberto'},
+  {id:'o2',pac:pc[2].id,d:d2,itens:[{proc:pk(3),q:1},{proc:pk(1),q:3}],desc:10,st:'aberto'},
+  {id:'o3',pac:pc[4].id,d:d3,itens:[{proc:pk(4),q:1}],desc:0,st:'aberto'}];
+ pc[0].anam={m:{'Alergia a remédio':1,'Pressão alta':1},al:'Dipirona',rem:'Losartana 50 mg',obs:(tipo==='vet')?'':'Fica nervoso com agulha. Prefere horário da manhã.'};
+ pc[1].anam={m:{[(tipo==='vet')?'Vacinas em dia':'Diabetes']:1},al:'',rem:'',obs:''};
+ pc[0].dentes={16:'rest',26:'carie',36:'trat',48:'ext',11:'rest'};
+ const feitos=db.ags.filter(a=>a.pac===pc[0].id&&a.st==='realizado').sort((a,b)=>b.d.localeCompare(a.d));
+ const NOT={odonto:['Procedimento feito sem intercorrência. Orientado sobre escovação e retorno em 6 meses.','Avaliação inicial. Indicada limpeza e restauração no dente 26.'],vet:['Animal ativo, sem febre. Vacina aplicada no lado direito.','Consulta de rotina. Peso estável, pelagem boa.'],estetica:['Pele respondeu bem, leve vermelhidão que passou em 1 hora.','Primeira sessão. Pele mista, indicado protocolo de 4 sessões.'],fisio:['Melhora da dor ao subir escada. Mantidos exercícios em casa.','Avaliação: dor lombar há 3 meses, amplitude reduzida.']}[tipo];
+ feitos.slice(0,2).forEach((a,i)=>db.notas[a.id]=[{txt:NOT[i],d:a.d,prof:a.prof}]);
+ db.online=pagos.filter(p=>p.dur<=60).slice(0,4).map(p=>p.id);
+ const livreEm=(d,dur)=>{for(let pr=0;pr<2;pr++)for(let t=480;t+dur<=1080;t+=30){if(t<780&&t+dur>720)continue;if(!db.ags.some(a=>a.d===d&&a.prof===pr&&a.st!=='cancelado'&&t<a.t+a.dur&&a.t<t+dur))return[t,pr]}return null};
+ [[2,pc[7]],[3,pc[9]]].forEach(([k,p],i)=>{let d=addD(HOJE,k);while(pd(d).getDay()%6===0)d=addD(d,1);const pr=db.procs.find(x=>x.id===db.online[i%db.online.length]),f=livreEm(d,pr.dur);if(f)db.ags.push({id:'a'+(db.n++),d,t:f[0],dur:pr.dur,pac:p.id,proc:pr.id,prof:f[1],valor:pr.preco,st:'agendado',pago:false,forma:'',online:true,pedido:addD(HOJE,-(i))})});
+ return db;
+}
+const CONS={odonto:['CRO-SP 41.207','CRO-SP 58.913'],vet:['CRMV-SP 22.614','CRMV-SP 31.058'],fisio:['CREFITO-3 187.442-F','CREFITO-3 203.119-F'],estetica:['','']};
+const comMes=m=>T().profs.reduce((s,_,i)=>s+doMesP(m,i)*(S.db.com[i]||0)/100,0);
+const doMesP=(m,i)=>S.db.ags.filter(a=>a.d.startsWith(m)&&a.st==='realizado'&&a.valor>0&&a.prof===i).reduce((s,a)=>s+a.valor,0);
+const pct=x=>Math.min(100,Math.max(0,typeof x==='number'?x:(numv(x)||0)));
+const orcTot=o=>{const sub=o.itens.reduce((s,it)=>s+PR(it.proc).preco*it.q,0),dv=Math.round(sub*pct(o.desc))/100;return[sub,dv,sub-dv]};
+function proxLivre(desde,dur,pac){
+ for(let k=0;k<120;k++){const d=addD(desde,k),wd=pd(d).getDay();if(wd===0)continue;const fim=wd===6?720:1080;
+  if(S.db.ags.some(a=>a.d===d&&a.pac===pac&&a.st!=='cancelado'))continue;
+  for(let t=540;t+dur<=fim;t+=30){if(t<780&&t+dur>720)continue;for(let pr=0;pr<T().profs.length;pr++){if(!S.db.ags.some(a=>a.d===d&&a.prof===pr&&a.st!=='cancelado'&&t<a.t+a.dur&&a.t<t+dur))return{d,t,pr}}}}
+ return null;
+}
+function aprovaOrc(o){
+ const fat=1-pct(o.desc)/100;let desde=addD(HOJE,1),n=0,pri=null;
+ o.itens.forEach(it=>{const pr=PR(it.proc);for(let k=0;k<it.q;k++){const L=proxLivre(desde,pr.dur,o.pac);if(!L)return;
+  S.db.ags.push({id:'a'+(S.db.n++),d:L.d,t:L.t,dur:pr.dur,pac:o.pac,proc:pr.id,prof:L.pr,valor:Math.round(pr.preco*fat*100)/100,st:'agendado',pago:false,forma:'',orc:o.id});
+  pri=pri||L;n++;desde=addD(L.d,7)}});
+ o.st='aprovado';o.ok=HOJE;o.n=n;return[n,pri];
+}
+
 const P=id=>S.db.pac.find(p=>p.id===id);
 const PR=id=>S.db.procs.find(p=>p.id===id);
 const INS=id=>S.db.ins.find(i=>i.id===id);
@@ -854,6 +956,7 @@ function nav(){
  <div class="grp"><div class="gt">Gestão</div> <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>
  <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
  <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i title="Repasses a receber">${(()=>{const v=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').reduce((s,a)=>s+a.valor,0);return v?(v/1000).toFixed(1).replace('.',',')+'k':''})()}</i></button>
+ <button class="lrow" data-a="tela" data-v="online" ${S.tela==='online'?'aria-current="page"':''}>${ic('link')}Agendamento online<i title="Pedidos esperando confirmação">${S.db.ags.filter(a=>a.online&&a.st==='agendado'&&!passou(a.d,a.t)).length||''}</i></button>
  <button class="lrow" data-a="margem">${ic('margem')}Custo e margem</button>
  <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button></div>
  <div class="grp"><div class="gt">Meses</div>
@@ -902,7 +1005,7 @@ function linha(a){
  const qk=a.st==='agendado'?`<button class="btn s qk" data-a="st" data-v="confirmado" data-id="${a.id}">Confirmar</button>`:a.st==='confirmado'?`<button class="btn s g qk" data-a="st" data-v="realizado" data-id="${a.id}">Concluir</button>`:'<span class="qk"></span>';
  return `<div class="row ${a.st} ${ag?'agora':''}" data-a="ver" data-v="${a.id}" role="button" tabindex="0">
  <div class="hr num"><b>${hm(a.t)}</b><span>${a.dur} min</span></div>${av(p)}
- <div class="who"><b>${esc(p.nome)}${vet()?` <span style="display:inline;font-weight:400">de ${esc(p.tutor.split(' ')[0])}</span>`:''}</b><span>${esc(pr.nome)}${S.prof<0?', '+esc(T().profs[a.prof]):''}</span></div>
+ <div class="who"><b>${esc(p.nome)}${a.online?' <em class="onl">online</em>':''}${vet()?` <span style="display:inline;font-weight:400">de ${esc(p.tutor.split(' ')[0])}</span>`:''}</b><span>${esc(pr.nome)}${S.prof<0?', '+esc(T().profs[a.prof]):''}</span></div>
  <span class="pill ${a.st}">${cap(STL[a.st])}</span>${qk}</div>`;
 }
 function livres(ags,fim){
@@ -940,6 +1043,41 @@ function semana(){
 }
 
 // ---------- pacientes ----------
+
+const alergia=p=>p.anam&&p.anam.m&&p.anam.m['Alergia a remédio']?(p.anam.al||'sim'):'';
+function orcamentos(p){
+ if(S.orc.pac!==p.id)S.orc={pac:p.id,itens:[],desc:''};
+ const os=S.db.orcs.filter(o=>o.pac===p.id).sort((a,b)=>b.d.localeCompare(a.d));
+ const card=o=>{const[sub,dv,tot]=orcTot(o);const ST={aberto:['agendado','Esperando resposta'],aprovado:['confirmado','Aprovado'],recusado:['cancelado','Não aprovado']}[o.st];
+  return `<div class="orc ${o.st}"><div class="oh"><b>Orçamento de ${dShort(o.d)}</b><span class="pill ${ST[0]}">${ST[1]}</span></div>
+  <table class="ot"><tbody>${o.itens.map(it=>{const pr=PR(it.proc);return `<tr><td>${esc(pr.nome)}</td><td class="r mut">${it.q}×</td><td class="r num">${brl(pr.preco*it.q)}</td></tr>`}).join('')}
+  ${dv?`<tr class="ds"><td>Desconto de ${fq(o.desc)}%</td><td></td><td class="r num">− ${brl(dv)}</td></tr>`:''}<tr class="tt"><td>Total</td><td class="r mut">${o.itens.reduce((s,i)=>s+i.q,0)} sessões</td><td class="r num">${brl(tot)}</td></tr></tbody></table>
+  ${o.st==='aberto'?`<div class="acts"><button class="btn g s" data-a="orcok" data-v="${o.id}">Aprovar e marcar consultas</button><button class="btn s q" data-a="orcno" data-v="${o.id}">Paciente não aprovou</button></div>`:o.st==='aprovado'?`<p class="mut sm">Aprovado em ${dShort(o.ok)}. ${o.n} consultas marcadas na agenda; cada uma entra no caixa quando for concluída.</p>`:''}</div>`};
+ const d=S.orc,[sub,dv,tot]=orcTot(d);
+ return `<div class="hist orcs"><h3>Novo orçamento</h3><div class="onovo">
+ <div class="oadd"><select id="oProc" aria-label="Procedimento">${S.db.procs.filter(x=>x.preco>0).map(x=>`<option value="${x.id}">${esc(x.nome)}, ${brl(x.preco)}</option>`).join('')}</select><label class="pin q"><input type="text" inputmode="numeric" autocomplete="off" data-num id="oQtd" value="1" aria-label="Quantidade"><span>×</span></label><button class="btn s" data-a="orcadd">${ic('mais')}Incluir</button></div>
+ ${d.itens.length?`<table class="ot"><tbody>${d.itens.map((it,i)=>{const pr=PR(it.proc);return `<tr><td>${esc(pr.nome)}</td><td class="r mut">${it.q}×</td><td class="r num">${brl(pr.preco*it.q)}</td><td class="r"><button class="gx" data-a="orcdel" data-v="${i}" aria-label="Tirar ${esc(pr.nome)}">×</button></td></tr>`}).join('')}
+ <tr class="ds"><td>Desconto</td><td></td><td class="r"><label class="pin"><input type="text" inputmode="decimal" autocomplete="off" data-num id="oDesc" data-orcdesc value="${esc(d.desc)}" placeholder="0" aria-label="Desconto em porcentagem"><span>%</span></label></td><td></td></tr>
+ <tr class="tt"><td>Total</td><td></td><td class="r num" id="oTot">${brl(tot)}</td><td></td></tr></tbody></table>
+ <div class="acts"><button class="btn g s" data-a="orcsave">Salvar orçamento</button><button class="btn s q" data-a="orclimpa">Limpar</button></div>`:'<p class="mut sm">Escolha os procedimentos do tratamento e clique em Incluir. Depois dá para dar desconto e salvar.</p>'}</div>
+ <h3>Orçamentos do paciente</h3>${os.length?os.map(card).join(''):'<p class="mut">Nenhum orçamento ainda.</p>'}</div>`;
+}
+function prontuario(p,feitos){
+ const an=p.anam||{m:{}},m=an.m||{},od=S.tipo==='odonto',dn=p.dentes||{};
+ const idade=(()=>{if(!p.nasc)return 99;const[d,mm,y]=p.nasc.split('/').map(Number),h=pd(HOJE);let i=h.getFullYear()-y;if(h.getMonth()+1<mm||(h.getMonth()+1===mm&&h.getDate()<d))i--;return i})();
+ const nota=a=>{const ns=S.db.notas[a.id]||[];return `<div class="ev"><div class="eh"><b>${cap(dLong(a.d))}</b><span class="mut sm">${esc(PR(a.proc).nome)}</span></div>
+  ${ns.map(n=>`<div class="en"><p>${esc(n.txt)}</p><small>${esc(T().profs[n.prof])}${CONS[S.tipo][n.prof]?', '+CONS[S.tipo][n.prof]:''}, ${dShort(n.d)}${n.cor?', complemento':''}</small></div>`).join('')}
+  <div class="enovo"><textarea id="nt-${a.id}" rows="2" placeholder="${ns.length?'Complementar ou corrigir com nova anotação':'Escreva o que foi feito nesta consulta'}" aria-label="Anotação da consulta"></textarea><button class="btn s" data-a="nota" data-v="${a.id}">Salvar anotação</button></div></div>`};
+ return `<div class="hist pront"><p class="demo">Demonstração: não digite dados reais de pacientes.</p>
+ <h3>${vet()?'Ficha de saúde do animal':'Anamnese'}</h3><div class="anam">${anamL().map(l=>`<label class="ck"><input type="checkbox" data-p="${p.id}" data-anam="${esc(l)}" ${m[l]?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div>
+ <div class="two">${m['Alergia a remédio']?`<label>Alergia a quê?<input id="anAl" data-p="${p.id}" data-anf="al" value="${esc(an.al||'')}" placeholder="Ex.: dipirona"></label>`:''}${m['Usa remédio todo dia']?`<label>Quais remédios?<input id="anRem" data-p="${p.id}" data-anf="rem" value="${esc(an.rem||'')}" placeholder="Nome e dose"></label>`:''}</div>
+ ${idade<18?`<div class="two"><label>Responsável<input data-p="${p.id}" data-anf="resp" value="${esc(an.resp||'')}" placeholder="Nome do responsável"></label><label>Telefone do responsável<input data-p="${p.id}" data-anf="rtel" value="${esc(an.rtel||'')}" inputmode="tel"></label></div>`:''}
+ <label>Observações<textarea data-p="${p.id}" data-anf="obs" rows="2" placeholder="${vet()?'Comportamento, cuidados no manejo':'Medos, preferências, cuidados'}">${esc(an.obs||'')}</textarea></label>
+ ${od?`<h3>Mapa dos dentes</h3><p class="mut sm" style="margin:-4px 0 10px">Clique no dente para mudar a situação.</p><div class="odg">${DENTES.map(r=>`<div class="odr">${r.map(n=>`<button class="dte ${dn[n]||''}" data-a="dente" data-v="${n}" data-p="${p.id}" title="${n}: ${DST.find(x=>x[0]===(dn[n]||''))[1]}"><i></i><span>${n}</span></button>`).join('')}</div>`).join('')}</div>
+ <div class="leg">${DST.slice(1).map(([k,l])=>`<span class="dl ${k}"><i></i>${l}</span>`).join('')}</div>`:''}
+ <h3>Anotações das consultas</h3><p class="mut sm" style="margin:-4px 0 10px">Anotações não são apagadas. Para corrigir, escreva uma nova.</p>
+ ${feitos.length?feitos.slice(0,6).map(nota).join(''):'<p class="mut">Nenhuma consulta concluída ainda.</p>'}</div>`;
+}
 function pacientes(){
  const q=S.busca.toLowerCase();
  const lista=S.db.pac.filter(p=>(p.nome+' '+(p.tutor||'')).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
@@ -954,12 +1092,15 @@ function pacientes(){
   const gasto=feitos.reduce((s,a)=>s+a.valor,0),deve=feitos.filter(a=>!a.pago).reduce((s,a)=>s+a.valor,0);
   const fam=vet()?S.db.pac.filter(p=>p.tutor===sel.tutor&&p.id!==sel.id):[];
   const li=(a,f)=>`<li class="${f?'fut':''}"><b>${esc(PR(a.proc).nome)}</b> <span class="pill ${a.st}" style="margin-left:6px">${cap(STL[a.st])}</span><small>${cap(dLong(a.d))}, ${hm(a.t)}, com ${esc(T().profs[a.prof])}</small></li>`;
-  ficha=`<div class="ficha"><div class="fh">${av(sel,'l')}<div class="nm"><h2>${esc(sel.nome)}</h2><div class="chips">${vet()?`<span class="pill agendado">${esc(sel.esp)}, ${esc(sel.raca)}</span><span class="pill">Tutor: ${esc(sel.tutor)}</span>`:`<span class="pill agendado">${esc(sel.conv||'Particular')}</span>${sel.nasc?`<span class="pill">Nasc. ${esc(sel.nasc)}</span>`:''}`}</div></div>
+  ficha=`<div class="ficha"><div class="fh">${av(sel,'l')}<div class="nm"><h2>${esc(sel.nome)}</h2><div class="chips">${vet()?`<span class="pill agendado">${esc(sel.esp)}, ${esc(sel.raca)}</span><span class="pill">Tutor: ${esc(sel.tutor)}</span>`:`<span class="pill agendado">${esc(sel.conv||'Particular')}</span>${sel.nasc?`<span class="pill">Nasc. ${esc(sel.nasc)}</span>`:''}`}${alergia(sel)?`<span class="pill al">Alergia: ${esc(alergia(sel))}</span>`:''}</div></div>
   <button class="btn g" data-a="nova" data-pac="${sel.id}">${ic('mais')}Agendar</button></div>
   <div class="fn"><div><small>Telefone</small><b class="num">${esc(sel.tel)}</b></div><div><small>Última visita</small><b>${ult?dShort(ult):'Nenhuma'}</b></div><div><small>Atendimentos</small><b>${feitos.length}</b></div><div><small>${deve?'Em aberto':'Total pago'}</small><b style="color:${deve?'var(--amb-t)':'inherit'}">${brl0(deve||gasto)}</b></div></div>
-  ${fam.length?`<div class="fam"><span class="mut sm">Outros animais de ${esc(sel.tutor)}</span><div class="chips" style="margin-top:8px">${fam.map(p=>`<button class="chip" data-a="pac" data-v="${p.id}">${av(p,'s')}${esc(p.nome)}</button>`).join('')}</div></div>`:''}
-  <div class="hist"><h3>Próximas consultas</h3>${fut.length?`<ul class="tline">${fut.map(a=>li(a,1)).join('')}</ul>`:'<p class="mut">Nada marcado.</p>'}
-  <h3>Histórico</h3>${pas.length?`<ul class="tline">${pas.slice(0,10).map(a=>li(a,0)).join('')}</ul>`:'<p class="mut">Sem atendimentos nos últimos meses.</p>'}</div></div>`;
+  ${fam.length?`<div class="fam"><span class="mut sm">Outros animais de ${esc(sel.tutor)}</span><div class="chips" style="margin-top:8px">${fam.map(p=>`<button class="chip" data-a="pac" data-v="${p.id}">${av(p,'s')}${esc(p.nome)}</button>`).join('')}</div></div>`:''}`;
+  const nO=S.db.orcs.filter(o=>o.pac===sel.id&&o.st==='aberto').length;
+  const ft=`<div class="ftab"><div class="tabs"><button data-a="ftab" data-v="cons" class="${S.fTab==='cons'?'on':''}">Consultas</button><button data-a="ftab" data-v="orc" class="${S.fTab==='orc'?'on':''}">Orçamentos${nO?` <em>${nO}</em>`:''}</button><button data-a="ftab" data-v="pront" class="${S.fTab==='pront'?'on':''}">Prontuário</button></div></div>`;
+  const cons=`<div class="hist"><h3>Próximas consultas</h3>${fut.length?`<ul class="tline">${fut.map(a=>li(a,1)).join('')}</ul>`:'<p class="mut">Nada marcado.</p>'}
+  <h3>Histórico</h3>${pas.length?`<ul class="tline">${pas.slice(0,10).map(a=>li(a,0)).join('')}</ul>`:'<p class="mut">Sem atendimentos nos últimos meses.</p>'}</div>`;
+  ficha+=ft+(S.fTab==='orc'?orcamentos(sel):S.fTab==='pront'?prontuario(sel,feitos):cons)+'</div>';
  }
  return `<div class="pc"><div class="pl"><div style="display:flex;gap:8px"><div class="busca" style="flex:1">${ic('busca')}<input id="busca" type="search" placeholder="${vet()?'Animal ou tutor':'Nome do paciente'}" value="${esc(S.busca)}" aria-label="Buscar"></div><button class="btn g" data-a="novopac" aria-label="Novo cadastro">${ic('mais')}</button></div>
  <div class="lst">${lista.map(p=>`<button data-a="pac" data-v="${p.id}" class="${sel&&sel.id===p.id?'on':''}">${av(p,'s')}<span><b>${esc(p.nome)}</b><small>${vet()?esc(p.tutor):esc(p.tel)}</small></span></button>`).join('')}</div>
@@ -983,14 +1124,15 @@ function financeiro(){
  const prof=T().profs.map((p,i)=>[p,all.filter(a=>a.prof===i).reduce((s,a)=>s+a.valor,0)]);
  const cores=['var(--ind)','var(--blue)'];
  const devem=pend.filter(a=>!a.conv).sort((a,b)=>a.d.localeCompare(b.d));const convPend=pend.filter(a=>a.conv).reduce((s,a)=>s+a.valor,0);
- const rec=tot-aRec,gf=gFix(),sobra=tot-cst-gf;
+ const rec=tot-aRec,gf=gFix(),cm=comMes(m),sobra=tot-cst-gf-cm;
+ const orcFaz=S.db.ags.filter(a=>a.orc&&(a.st==='agendado'||a.st==='confirmado')).reduce((s,a)=>s+a.valor,0);
  const uteis=(a,b)=>{let n=0;for(let d=a;d<=b;d++){if(new Date(y,mm-1,d).getDay()!==0)n++}return n};
  const nDias=new Date(y,mm,0).getDate(),atual=m===HOJE.slice(0,7),hd=+HOJE.slice(8,10);
- const fat=atual?uteis(1,nDias)/Math.max(1,uteis(1,hd)):1,tP=Math.round(tot*fat),cP=Math.round(cst*fat),sP=tP-cP-gf;
+ const fat=atual?uteis(1,nDias)/Math.max(1,uteis(1,hd)):1,tP=Math.round(tot*fat),cP=Math.round(cst*fat),sP=tP-cP-gf-Math.round(cm*fat);
  const porCat=CATS.map(c=>[c,S.db.gastos.filter(g=>g.cat===c).reduce((s,g)=>s+g.valor,0)]).filter(x=>x[1]);
  return `<div class="agbar"><div class="dia"><h2>${cap(MESES[mm-1])} de ${y}</h2></div><button class="btn s" data-a="mes" data-v="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="btn s" data-a="mes" data-v="1" aria-label="Próximo mês">${ic('dir')}</button></div>
  <div class="kpis">
- <div class="kc hl"><small>Sobra para o dono</small><b class="num">${sobra<0?'−':'+'}${brl(Math.abs(sobra))}</b><span>depois de insumos e gastos fixos</span></div>
+ <div class="kc hl"><small>Sobra para o dono</small><b class="num">${sobra<0?'−':'+'}${brl(Math.abs(sobra))}</b><span>depois de insumos, gastos e comissões</span></div>
  <div class="kc"><small>Faturado</small><b class="num up">+${brl(tot)}</b><span>${all.length} atendimentos</span></div>
  <div class="kc"><small>Já recebido</small><b class="num">${brl(rec)}</b><span>${tot?Math.round(rec/tot*100):0}% do faturado</span></div>
  <div class="kc"><small>A receber</small><b class="num" style="color:var(--amb-t)">${brl(aRec)}</b><span>${pend.length} em aberto</span></div></div>
@@ -999,7 +1141,10 @@ function financeiro(){
  ${forma.map(([f,v])=>`<div class="l"><dt>${f}</dt><dd class="num">${brl(v)}</dd></div>`).join('')}
  <div class="l ar"><dt>A receber de pacientes</dt><dd class="num">${brl(aRec-convPend)}</dd></div>${convPend?`<div class="l ar"><dt>A receber de convênios</dt><dd class="num">${brl(convPend)}</dd></div>`:''}
  <div class="l tot"><dt>Faturado no mês</dt><dd class="num">${brl(tot)}</dd></div></dl>
- <h3 class="h3">Por profissional</h3><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div></div>
+ <h3 class="h3">Por profissional</h3><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div>
+ <h3 class="h3">Comissão dos profissionais</h3><table class="cmt"><thead><tr><th>Profissional</th><th class="r">Atendeu</th><th class="r">Comissão</th><th class="r">A pagar</th></tr></thead><tbody>
+ ${prof.map(([p,v],i)=>`<tr><td>${esc(p)}${!(S.db.com[i]>0)?'<small>sem comissão</small>':''}</td><td class="r num">${brl0(v)}</td><td class="r"><label class="pin"><input type="text" inputmode="decimal" autocomplete="off" data-num id="cm-${i}" data-com="${i}" value="${String(S.db.com[i]||0).replace('.',',')}" aria-label="Comissão de ${esc(p)} em porcentagem"><span>%</span></label></td><td class="r num"><b>${brl(v*(S.db.com[i]||0)/100)}</b></td></tr>`).join('')}
+ <tr class="tt"><td>Total de comissões</td><td></td><td></td><td class="r num"><b>${brl(cm)}</b></td></tr></tbody></table></div>
  <div class="bx devem"><div class="hd"><h2>Quem está devendo</h2><span class="mut sm">${devem.length} em aberto</span></div>${devem.slice(0,6).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
  ${devem.length>6?`<p class="mut sm" style="margin-top:10px">E mais ${devem.length-6} em aberto.</p>`:''}</div></div>
  <div class="bx gst"><div class="hd"><h2>Gastos da clínica</h2><span class="mut sm">valores por mês, mude à vontade</span></div>
@@ -1011,8 +1156,9 @@ function financeiro(){
  <div class="l"><dt>Faturado</dt><dd class="num">${brl(tot)}</dd></div>
  <div class="l"><dt>Insumos usados</dt><dd class="num">− ${brl(cst)}</dd></div>
  <div class="l"><dt>Gastos fixos</dt><dd class="num">− ${brl(gf)}</dd></div>
+ <div class="l"><dt>Comissões</dt><dd class="num">− ${brl(cm)}</dd></div>
  <div class="l tot"><dt>Sobra para o dono</dt><dd class="num" style="${sobra<0?'color:var(--red-t)':''}">${sobra<0?'− ':''}${brl(Math.abs(sobra))}</dd></div></dl>
- ${atual?`<p class="est">No ritmo atual, dezembro deve fechar com <b>${brl0(tP)}</b> faturados e sobrar cerca de <b>${brl0(sP)}</b> para o dono.</p>`:''}
+ ${atual?`<p class="est">No ritmo atual, dezembro deve fechar com <b>${brl0(tP)}</b> faturados e sobrar cerca de <b>${brl0(sP)}</b> para o dono.</p>`:''}${orcFaz?`<p class="est">Tem mais <b>${brl0(orcFaz)}</b> em orçamentos aprovados que ainda vão ser feitos.</p>`:''}
  <div class="split">${porCat.map(([c,v],i)=>`<i style="width:${v/gf*100}%;background:${['#0f7a84','#2f86c2','#5aa9a0','#d99a1c','#8a6fd1','#7a8b88','#b0685c'][CATS.indexOf(c)]}" title="${c}: ${brl(v)}"></i>`).join('')}</div>
  <div class="leg2">${porCat.map(([c,v])=>`<span style="--c:${['#0f7a84','#2f86c2','#5aa9a0','#d99a1c','#8a6fd1','#7a8b88','#b0685c'][CATS.indexOf(c)]}">${c}: <b>${brl0(v)}</b></span>`).join('')}</div></div></div></div>
  <div class="bx graf2"><div class="hd"><h2>Faturamento por dia</h2><span class="mut sm">fins de semana em tom mais claro</span></div>${grafDias(m)}</div>
@@ -1082,7 +1228,7 @@ function painel(){
  const ult=S.db.ags.filter(a=>a.st==='realizado'&&a.valor>0).sort((a,b)=>(b.d+hm(b.t)).localeCompare(a.d+hm(a.t))).slice(0,8);
  const pcs=S.db.procs.filter(p=>p.preco>0),p0=PR(S.simProc)||pcs[0];
  return `<div class="kpis">
- <div class="kc hl"><small>Sobra no mês</small><b class="num">${tot-cst-gFix()<0?'−':'+'}${brl(Math.abs(tot-cst-gFix()))}</b><span>depois de insumos e ${brl0(gFix())} de gastos fixos</span></div>
+ <div class="kc hl"><small>Sobra no mês</small><b class="num">${tot-cst-gFix()-comMes(HOJE.slice(0,7))<0?'−':'+'}${brl(Math.abs(tot-cst-gFix()-comMes(HOJE.slice(0,7))))}</b><span>depois de insumos, gastos fixos e comissões</span></div>
  <div class="kc"><small>Faturado em ${MESES[mm-1].slice(0,3)}</small><b class="num up">+${brl(tot)}</b><span>abrir o caixa do mês</span></div>
  <div class="kc"><small>A receber</small><b class="num">${brl(tot-rec)}</b><span>${pend.length} atendimentos em aberto</span></div>
  <div class="kc"><small>Gasto com insumos</small><b class="num">${brl(cst)}</b><span>estoque parado: ${brl0(S.db.ins.reduce((s,i)=>s+i.qtd*i.custo,0))}</span></div></div>
@@ -1137,7 +1283,7 @@ function modalVer(id){
  abrir(`<div class="mh">${av(p,'l')}<span><h2>${esc(p.nome)}</h2><small>${vet()?`${esc(p.esp)}, tutor ${esc(p.tutor)}, `:''}${esc(p.tel)}</small></span></div>
  <dl><div><dt>Quando</dt><dd>${cap(dLong(a.d))}, ${hm(a.t)}</dd></div><div><dt>Situação</dt><dd><span class="pill ${a.st}">${cap(STL[a.st])}</span></dd></div><div><dt>Procedimento</dt><dd>${esc(pr.nome)}</dd></div><div><dt>Profissional</dt><dd>${esc(T().profs[a.prof])}</dd></div>
  <div><dt>Valor</dt><dd>${a.valor?brl(a.valor):'Sem cobrança'}</dd></div>${a.st==='realizado'&&a.valor?`<div><dt>Pagamento</dt><dd>${a.pago?esc(a.forma):'Em aberto'}</dd></div>`:''}</dl>
- ${aberta&&pr.itens.length?`<div class="baixa">Ao concluir, saem do estoque: ${pr.itens.map(([i,q])=>`${fq(q)} ${esc(INS(i).un)} de ${esc(INS(i).nome.toLowerCase())}`).join(', ')}.</div>`:''}
+ ${alergia(p)?`<div class="baixa al">Atenção: alergia a ${esc(alergia(p))}.</div>`:''}${a.online&&a.st==='agendado'?`<div class="baixa">Pedido feito pelo agendamento online em ${dShort(a.pedido||HOJE)}.</div>`:''}${aberta&&pr.itens.length?`<div class="baixa">Ao concluir, saem do estoque: ${pr.itens.map(([i,q])=>`${fq(q)} ${esc(INS(i).un)} de ${esc(INS(i).nome.toLowerCase())}`).join(', ')}.</div>`:''}
  <div class="acts">${acoes.join('')}<button class="btn q" data-a="fechar">Fechar</button></div>`);
 }
 function modalRemarcar(id){
@@ -1156,7 +1302,7 @@ function modalPagar(id){
 }
 function modalPac(){
  const tut=[...new Set(S.db.pac.map(p=>p.tutor).filter(Boolean))];
- abrir(`<div class="mh"><span><h2>${vet()?'Novo animal':'Novo paciente'}</h2></span></div><form id="fPac">
+ abrir(`<div class="mh"><span><h2>${vet()?'Novo animal':'Novo paciente'}</h2></span></div><form id="fPac"><p class="demo">Demonstração: não digite dados reais.</p>
  <label>${vet()?'Nome do animal':'Nome completo'}<input id="cNome" required autocomplete="off"></label>
  ${vet()?`<div class="two"><label>Espécie<select id="cEsp"><option>Cão</option><option>Gato</option><option>Ave</option><option>Outro</option></select></label><label>Raça<input id="cRaca" value="SRD"></label></div>
  <label>Tutor (pode ter vários animais)<input id="cTutor" list="ltut" required autocomplete="off"><datalist id="ltut">${tut.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>`:
@@ -1173,11 +1319,38 @@ function modalEstoque(id,modo){
 }
 
 // ---------- desenhar ----------
-const TELA={agenda,pacientes,financeiro,estoque,painel,procs};
-const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início'};
+const TELA={agenda,pacientes,financeiro,estoque,painel,procs,online,priv};
+const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início',online:'Agendamento online',priv:'Privacidade'};
+
+// ---------- agendamento online ----------
+const FERIADO=d=>['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].includes(d.slice(5));
+function diasOnline(){const out=[];let d=HOJE;while(out.length<6){d=addD(d,1);if(pd(d).getDay()!==0&&!FERIADO(d))out.push(d)}return out}
+function horasOnline(d,dur){const wd=pd(d).getDay(),fim=wd===6?720:1080,out=[];
+ for(let t=480;t+dur<=fim;t+=30){if(t<780&&t+dur>720)continue;for(let pr=0;pr<T().profs.length;pr++){if(!S.db.ags.some(a=>a.d===d&&a.prof===pr&&a.st!=='cancelado'&&t<a.t+a.dur&&a.t<t+dur)){out.push([t,pr]);break}}}
+ return out}
+function online(){
+ const o=S.onl,procs=S.db.online.map(PR),pr=o.proc&&PR(o.proc);
+ const peds=S.db.ags.filter(a=>a.online&&!passou(a.d,a.t)&&a.st!=='cancelado').sort((a,b)=>(a.d+hm(a.t)).localeCompare(b.d+hm(b.t)));
+ const pend=peds.filter(a=>a.st==='agendado');
+ let pg;
+ if(o.passo==='ok'){pg=`<div class="okp">${ic('ok')}<h3>Pedido enviado</h3><p>${esc(pr.nome)}, ${dLong(o.d)}, às ${hm(o.t)}.</p><p class="mut sm">A clínica vai confirmar o seu horário pelo telefone que você deixou.</p><button class="btn" data-a="oreset">Marcar outro horário</button></div>`}
+ else{
+  const hs=pr&&o.d?horasOnline(o.d,pr.dur):[];
+  pg=`<h3>1. O que você precisa?</h3><div class="och">${procs.map(x=>`<button data-a="oproc" data-v="${x.id}" class="${o.proc===x.id?'on':''}"><b>${esc(x.nome)}</b><small>${x.dur} min, ${brl0(x.preco)}</small></button>`).join('')}</div>
+  ${pr?`<h3>2. Escolha o dia</h3><div class="odias">${diasOnline().map(d=>{const dd=pd(d);return `<button data-a="odia" data-v="${d}" class="${o.d===d?'on':''}"><small>${DIAS[dd.getDay()].slice(0,3)}</small><b>${dd.getDate()}</b></button>`}).join('')}</div>`:''}
+  ${pr&&o.d?`<h3>3. Horários livres</h3>${hs.length?`<div class="ohr">${hs.map(([t,p])=>`<button data-a="ohora" data-v="${t}" data-p="${p}" class="${o.t===t?'on':''}">${hm(t)}</button>`).join('')}</div>`:'<p class="mut sm">Esse dia está cheio. Escolha outro.</p>'}`:''}
+  ${pr&&o.d&&o.t!=null?`<h3>4. Seus dados</h3><div class="odados">${vet()?`<label>Nome do animal<input id="oPet" data-onl="pet" value="${esc(o.pet||'')}" autocomplete="off"></label>`:''}<label>${vet()?'Seu nome':'Nome completo'}<input id="oNome" data-onl="nome" value="${esc(o.nome||'')}" autocomplete="off"></label><label>Telefone<input id="oTel" data-onl="tel" value="${esc(o.tel||'')}" inputmode="tel" autocomplete="off"></label>
+  <p class="demo">Demonstração: não digite dados reais.</p><button class="btn g" data-a="opedir">Pedir horário</button></div>`:''}`}
+ return `<div class="onl"><div class="ocol"><div class="olink">${ic('link')}<div><b>clinicaexemplo.com.br/agendar</b><small>Este é o link que a clínica coloca no Instagram, no Google e no site. O paciente marca sozinho, a qualquer hora, e o pedido aparece aqui.</small></div></div>
+ <div class="fone" aria-label="Como o paciente vê a página"><div class="ftop"><i>C</i><span><b>Clínica Exemplo</b><small>Marque sua consulta</small></span></div><div class="fbody">${pg}</div></div></div>
+ <div class="bx opeds"><div class="hd"><h2>Pedidos que chegaram</h2><span class="mut sm">${pend.length} para confirmar</span></div>
+ ${peds.length?peds.map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.nome+' de '+(p.tutor||'').split(' ')[0]:p.nome)}</b><small>${esc(PR(a.proc).nome)}, ${dShort(a.d).slice(0,5)} às ${hm(a.t)}, ${esc(prim(T().profs[a.prof]))}</small></div>${a.st==='agendado'?`<button class="btn s g" data-a="st" data-v="confirmado" data-id="${a.id}">Confirmar</button>`:`<span class="pill confirmado">Confirmado</span>`}<button class="btn s" data-a="ver" data-v="${a.id}">Ver</button></div>`}).join(''):'<p class="mut">Nenhum pedido ainda. Teste marcando um horário no celular ao lado.</p>'}
+ <p class="mut sm" style="margin-top:14px">O paciente só vê os horários livres, nunca o nome de quem já está marcado. A página pede apenas nome, telefone, serviço e horário.</p></div></div>`;
+}
+function priv(){return `<article class="priv bx"><h2>Privacidade nesta demonstração</h2><p>Atualizado em 27 de dezembro de 2026.</p><p><b>Isto é uma demonstração.</b> As clínicas, os pacientes, os profissionais e os valores que aparecem aqui são fictícios. Este site não atende pacientes e não marca consultas de verdade.</p><p><b>Não digite dados reais.</b> Use nomes e telefones inventados para testar. Não coloque informações de saúde, documentos ou contatos de pessoas de verdade.</p><p><b>O que acontece com o que você digita.</b> O que você digita fica apenas na página aberta no seu navegador. Não enviamos nem guardamos essas informações, e elas somem quando você recarrega ou fecha a página.</p><p><b>O que fica salvo no seu aparelho.</b> Só a sua escolha entre tema claro e escuro. Você pode apagá-la limpando os dados do site no navegador. Não usamos cookies, anúncios nem ferramentas que acompanham sua navegação.</p><p><b>Serviços de outras empresas.</b> O site fica hospedado no GitHub, que registra o endereço IP de quem visita, por segurança. As letras do site são carregadas do Google, que também recebe o seu endereço IP. Essas empresas seguem as próprias políticas de privacidade e podem tratar esses dados fora do Brasil.</p><p><b>Seus direitos.</b> A Lei Geral de Proteção de Dados (LGPD) garante a você o direito de saber se há dados seus, ver, corrigir e pedir a exclusão deles. Se achar que esse direito não foi respeitado, você também pode procurar a Autoridade Nacional de Proteção de Dados, em gov.br/anpd.</p><p><b>Contato.</b> Responsável: Demonstração. E-mail: demonstracao@example.com. Este é um endereço de exemplo e não recebe mensagens. Para falar com alguém, procure a pessoa que apresentou esta demonstração a você.</p><p><b>Mudanças.</b> Se a demonstração passar a guardar dados, este texto será atualizado antes.</p></article>`}
 function render(keep){
  nav();$('tipo').value=S.tipo;const t=TIT[S.tela];$('titulo').textContent=typeof t==='function'?t():t;
- const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]();$('main').scrollTop=keep?st:0;
+ const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]()+`<footer class="rod">Demonstração com dados fictícios. Nada do que você digita é enviado ou guardado. <button data-a="tela" data-v="online">Página de agendamento online</button> <button data-a="tela" data-v="priv">Privacidade</button></footer>`;$('main').scrollTop=keep?st:0;
  if(S.raw)for(const k in S.raw){const el=$(k);if(el)el.value=S.raw[k]}roArea.disconnect();const ar=$('area');if(ar){roArea.observe(ar);desenhaArea()}simular();
 }
 
@@ -1218,6 +1391,26 @@ document.addEventListener('click',e=>{
   case 'pac':S.pacSel=v;break;
   case 'mes':{const[y,m]=S.mes.split('-').map(Number),d=new Date(y,m-1+ +v,1);S.mes=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;break}
   case 'etab':S.estTab=v;break;
+  case 'ftab':S.fTab=v;break;
+  case 'orcadd':{const q=Math.max(1,Math.min(50,parseInt($('oQtd').value)||1)),id=$('oProc').value,ex=S.orc.itens.find(i=>i.proc===id);if(ex)ex.q+=q;else S.orc.itens.push({proc:id,q});break}
+  case 'orcdel':S.orc.itens.splice(+v,1);break;
+  case 'orclimpa':S.orc.itens=[];S.orc.desc='';delete (S.raw||{}).oDesc;break;
+  case 'orcsave':{if(!S.orc.itens.length)return;S.db.orcs.push({id:'o'+Date.now(),pac:S.orc.pac,d:HOJE,itens:S.orc.itens,desc:pct(S.orc.desc),st:'aberto'});S.orc={pac:S.orc.pac,itens:[],desc:''};if(S.raw)delete S.raw.oDesc;toast('Orçamento salvo. Agora é só o paciente aprovar.');break}
+  case 'orcok':{const o=S.db.orcs.find(x=>x.id===v),[n,L]=aprovaOrc(o);toast(n?`Orçamento aprovado. ${n} ${n>1?'consultas marcadas':'consulta marcada'}, a primeira em ${dShort(L.d).slice(0,5)} às ${hm(L.t)}.`:'Orçamento aprovado, mas não achei horário livre.');break}
+  case 'orcno':S.db.orcs.find(x=>x.id===v).st='recusado';toast('Orçamento marcado como não aprovado.');break;
+  case 'dente':{const p=P(b.dataset.p);p.dentes=p.dentes||{};const k=DST.map(x=>x[0]),i=(k.indexOf(p.dentes[v]||'')+1)%k.length;if(k[i])p.dentes[v]=k[i];else delete p.dentes[v];break}
+  case 'nota':{const t=$('nt-'+v),txt=t&&t.value.trim();if(!txt){t&&t.focus();toast('Escreva a anotação primeiro.');return}const ag=S.db.ags.find(x=>x.id===v),l=S.db.notas[v]=S.db.notas[v]||[];l.push({txt,d:HOJE,prof:ag.prof,cor:l.length>0});toast('Anotação salva.');break}
+  case 'oproc':S.onl={passo:1,proc:v,nome:S.onl.nome,tel:S.onl.tel,pet:S.onl.pet};break;
+  case 'odia':S.onl.d=v;S.onl.t=null;break;
+  case 'ohora':S.onl.t=+v;S.onl.pr=+b.dataset.p;break;
+  case 'oreset':S.onl={passo:1};break;
+  case 'opedir':{const o=S.onl,nome=(o.nome||'').trim(),tel=(o.tel||'').trim(),pet=(o.pet||'').trim();
+   if(!nome||!tel||(vet()&&!pet)){toast('Preencha '+(vet()?'o nome do animal, ':'')+'seu nome e telefone.');return}
+   const pr=PR(o.proc);if(S.db.ags.some(a=>a.d===o.d&&a.prof===o.pr&&a.st!=='cancelado'&&o.t<a.t+a.dur&&a.t<o.t+pr.dur)){toast('Esse horário acabou de ser ocupado. Escolha outro.');S.onl.t=null;break}
+   let p=S.db.pac.find(x=>vet()?(x.nome.toLowerCase()===pet.toLowerCase()&&(x.tutor||'').toLowerCase()===nome.toLowerCase()):x.nome.toLowerCase()===nome.toLowerCase());
+   if(!p){p={id:'p'+Date.now(),nome:vet()?pet:nome,tel};if(vet())Object.assign(p,{esp:'Não informado',raca:'SRD',tutor:nome});else p.conv='Particular';S.db.pac.push(p)}
+   S.db.ags.push({id:'a'+(S.db.n++),d:o.d,t:o.t,dur:pr.dur,pac:p.id,proc:pr.id,prof:o.pr,valor:pr.preco,st:'agendado',pago:false,forma:'',online:true,pedido:HOJE});
+   S.onl.passo='ok';toast('Pedido recebido. Ele já aparece na agenda como a confirmar.');break}
   default:return;
  }
  render(keep);
@@ -1242,12 +1435,15 @@ document.addEventListener('submit',e=>{
   if(f.dataset.m==='entrada'){i.qtd+=q;const v=$('eVal').value;if(v)i.val=v;toast(`Entrada de ${q} ${i.un} registrada.`)}else{const dif=q-i.qtd;i.qtd=q;toast(`Contagem salva: ${dif>=0?'+':''}${fq(dif)} ${i.un} em relação ao sistema.`)}}
  fechar();render(true);
 });
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.anam!==undefined){const p=P(el.dataset.p);p.anam=p.anam||{m:{}};p.anam.m=p.anam.m||{};if(el.checked)p.anam.m[el.dataset.anam]=1;else delete p.anam.m[el.dataset.anam];render(true)}});
 document.addEventListener('input',e=>{
  if(e.target.matches&&e.target.matches('[data-num]')){const el=e.target,p=el.selectionStart,v=el.value;let o='',sep=false,rm=0;for(let k=0;k<v.length;k++){const ch=v[k];if(ch>='0'&&ch<='9')o+=ch;else if(ch===','&&!sep&&el.id!=='eQtd'){o+=',';sep=true}else if(k<p)rm++}if(o!==v){el.value=o;try{el.setSelectionRange(p-rm,p-rm)}catch(_){}}}
  if(e.target.id==='simPreco'){S.simPreco=e.target.value;simular()}
  if(e.target.id==='busca'){S.busca=e.target.value;const pos=e.target.selectionStart;render(true);const b=$('busca');b.focus();b.setSelectionRange(pos,pos)}
- if(e.target.dataset.gasto||e.target.dataset.preco){const el0=e.target,id=el0.id,raw=el0.value,pos=el0.selectionStart;S.raw=S.raw||{};S.raw[id]=raw;const v=Math.max(0,numv(raw)||0);
-  if(el0.dataset.gasto)S.db.gastos.find(x=>x.id===el0.dataset.gasto).valor=v;else PR(el0.dataset.preco).preco=v;
+ if(e.target.dataset.onl!==undefined&&e.target.dataset.onl){S.onl[e.target.dataset.onl]=e.target.value;return}
+ if(e.target.dataset.anf){const p=P(e.target.dataset.p);p.anam=p.anam||{m:{}};p.anam[e.target.dataset.anf]=e.target.value;return}
+ if(e.target.dataset.gasto||e.target.dataset.preco||e.target.dataset.com||e.target.dataset.orcdesc!==undefined){const el0=e.target,id=el0.id,raw=el0.value,pos=el0.selectionStart;S.raw=S.raw||{};S.raw[id]=raw;const v=Math.max(0,numv(raw)||0);
+  if(el0.dataset.gasto)S.db.gastos.find(x=>x.id===el0.dataset.gasto).valor=v;else if(el0.dataset.com)S.db.com[+el0.dataset.com]=Math.min(100,v);else if(el0.dataset.orcdesc!==undefined)S.orc.desc=raw;else PR(el0.dataset.preco).preco=v;
   const open=[...document.querySelectorAll('details.pr')].map(d=>d.open);render(true);document.querySelectorAll('details.pr').forEach((d,i)=>d.open=open[i]);const el=$(id);if(el){el.focus();el.value=raw;try{el.setSelectionRange(pos,pos)}catch(_){}}}
 });
 function aplicaTema(t){document.documentElement.dataset.tema=t;try{localStorage.setItem('tema',t)}catch(_){}const b=$('tema');b.innerHTML=ic(t==='claro'?'lua':'sol');b.setAttribute('aria-label',t==='claro'?'Usar tema escuro':'Usar tema claro');b.title=b.getAttribute('aria-label')}
@@ -1260,7 +1456,7 @@ document.addEventListener('change',e=>{if(e.target.id==='simProc'){S.simProc=e.t
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TELA[h]&&S.tela!==h){S.tela=h;render()}});
 
 // ---------- início ----------
-const start=d=>{S=d&&d.db&&d.tipo&&'cal' in d?d:novoEstado('odonto');const h=location.hash.slice(1);if(TELA[h])S.tela=h;render()};
+const start=d=>{S=d&&d.db&&d.tipo&&'cal' in d&&d.db.orcs&&d.onl?d:novoEstado('odonto');const h=location.hash.slice(1);if(TELA[h])S.tela=h;render()};
 const hot=window.claude?.hot;
 if(hot){hot.snapshot(()=>S);hot.ready?hot.ready(start):start(hot.data)}else start(null);
 }
