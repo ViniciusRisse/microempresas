@@ -672,6 +672,10 @@ nav.side .grp .meses,nav.side .grp .plist2{margin:0}
 :root[data-tema=claro] .main{background:#c6cbc9!important}
 :root[data-tema=claro] nav.side .tiles button:not(.on){background:#d9dcdb}
 :root[data-tema=claro] nav.side .lrow i.w{color:#8a5600}
+
+/* campos numéricos sem setinhas: só digitando */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 </style>
 
 
@@ -1247,6 +1251,8 @@ document.addEventListener('input',e=>{
 function aplicaTema(t){document.documentElement.dataset.tema=t;try{localStorage.setItem('tema',t)}catch(_){}const b=$('tema');b.innerHTML=ic(t==='claro'?'lua':'sol');b.setAttribute('aria-label',t==='claro'?'Usar tema escuro':'Usar tema claro');b.title=b.getAttribute('aria-label')}
 aplicaTema((()=>{try{return localStorage.getItem('tema')}catch(_){}})()||'escuro');
 $('tema').addEventListener('click',()=>aplicaTema(document.documentElement.dataset.tema==='claro'?'escuro':'claro'));
+document.addEventListener('wheel',e=>{if(e.target.matches&&e.target.matches('input[type=number]')&&document.activeElement===e.target)e.target.blur()},{passive:true});
+document.addEventListener('keydown',e=>{if((e.key==='ArrowUp'||e.key==='ArrowDown')&&e.target.matches&&e.target.matches('input[type=number]'))e.preventDefault()});
 $('tipo').addEventListener('change',e=>{S=novoEstado(e.target.value);render()});
 document.addEventListener('change',e=>{if(e.target.id==='simProc'){S.simProc=e.target.value;S.simPreco=PR(e.target.value).preco;$('simPreco').value=S.simPreco;simular()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TELA[h]&&S.tela!==h){S.tela=h;render()}});
