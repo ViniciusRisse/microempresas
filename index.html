@@ -732,6 +732,33 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .fone .btn:not(.g){background:#fff;color:#0f5f66;border:1px solid #0f5f66}
 .ck{margin:0!important;flex-direction:row!important}.anam{gap:2px 14px}
 @media(max-width:600px){.cmt th:nth-child(2),.cmt td:nth-child(2){display:none}.orc .oh{flex-wrap:wrap}}
+
+/* v10: login e acesso */
+body.sem-login nav.side,body.sem-login header.top{display:none!important}
+body.sem-login .main{grid-column:1/-1}
+body.sem-login .app{grid-template-columns:1fr!important}
+.lg-wrap{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:20px 0}
+.lg-card{width:min(520px,100%);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:26px 26px 18px}
+.lg-top{display:flex;gap:12px;align-items:center;margin-bottom:16px}.lg-top i{font-style:normal;width:40px;height:40px;border-radius:9px;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}.lg-top h1{font-size:19px;margin:0}.lg-top small{color:var(--mut)}
+.lg-perfis{display:grid;gap:8px;margin:4px 0 14px}
+.lg-perfis button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;cursor:pointer}
+.lg-perfis button:hover,.lg-perfis button:focus-visible{border-color:var(--ind);background:var(--hov)}
+.lg-perfis b{display:block;font-size:15px}.lg-perfis small{display:block;color:var(--mut);font-size:13px}.lg-perfis em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.4}
+.lg-tipo{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+.lg-tipo select{font:inherit;font-size:14px;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:6px 8px}
+.lnk{font:inherit;background:none;border:0;padding:0;color:var(--ind);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.quem{display:flex;align-items:center;gap:10px;padding:8px 8px 10px;border-bottom:1px solid var(--ln);margin-bottom:4px}.quem b{display:block;font-size:13.5px;line-height:1.2}.quem small{color:var(--mut);font-size:12px}.quem>span:nth-child(2){flex:1;min-width:0}
+.quem button{font:inherit;font-size:12px;color:var(--mut);background:none;border:1px solid var(--ln);border-radius:4px;padding:3px 8px;cursor:pointer}.quem button:hover{color:var(--ink)}
+.quem .av{flex:none}
+.guarda{display:flex;gap:12px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:12px 14px;margin:16px 0 4px}.guarda>svg{flex:none;width:20px;height:20px;color:var(--ind)}.guarda b{display:block;font-size:14px}.guarda small{color:var(--mut);font-size:12.5px;line-height:1.45}.guarda>div{flex:1}
+.lgl{list-style:none;padding:0;margin:0;font-size:13px;color:var(--mut)}.lgl li{padding:4px 0;border-bottom:1px solid var(--ln)}.lgl .num{color:var(--ink);margin-right:6px}
+.oaviso{font-size:12.5px;color:#4b5855;margin:0 0 8px;line-height:1.45}.fone .lnk{color:#0f5f66}
+.vazio2{max-width:520px}
+.copia h3{font-size:14px;margin:14px 0 4px}.copia p{margin:0 0 6px;font-size:14px}
+@media(max-width:900px){.guarda{flex-wrap:wrap}}
+@media print{body *{visibility:hidden}.copia,.copia *{visibility:visible}.copia{position:absolute;left:0;top:0;width:100%;color:#000}.copia .acts{display:none}}
+@media(max-width:860px){nav.side .quem{display:none!important}.guarda{flex-direction:column;align-items:stretch}}
+@media(max-width:860px){p.demo{display:block!important}header.top .demo{display:none!important}}
 </style>
 
 
@@ -880,7 +907,7 @@ const GASTOS=[['Aluguel da sala','Aluguel',3800],['Internet e telefone','Interne
 const CATS=['Funcionários','Aluguel','Internet e telefone','Contas da casa','Equipamentos','Serviços','Outros'];
 const gastosIni=tipo=>{const f={odonto:1,vet:1,estetica:.9,fisio:.6}[tipo]||1;return GASTOS.map(([nome,cat,v],i)=>({id:'g'+i,nome,cat,valor:Math.round(v*f/10)*10}))};
 const gFix=()=>S.db.gastos.reduce((s,g)=>s+g.valor,0);
-const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',fTab:'cons',orc:{pac:null,itens:[],desc:''},onl:{passo:1},db:extras(Object.assign(prepConv(gerar(tipo)),{gastos:gastosIni(tipo)}),tipo)});
+const novoEstado=tipo=>({tipo,tela:'painel',dia:HOJE,view:'dia',prof:-1,cal:HOJE.slice(0,7),mes:HOJE.slice(0,7),pacSel:null,busca:'',estTab:'ins',procTab:'tab',fTab:'cons',orc:{pac:null,itens:[],desc:''},onl:{passo:1},db:logIni(extras(Object.assign(prepConv(gerar(tipo)),{gastos:gastosIni(tipo)}),tipo),tipo),user:null});
 const T=()=>TIPOS[S.tipo];
 // ---------- orçamentos, comissão, prontuário, online (dados iniciais) ----------
 const ANAM={humano:['Alergia a remédio','Usa remédio todo dia','Pressão alta','Diabetes','Problema no coração','Gestante','Fumante'],vet:['Alergia a remédio','Usa remédio todo dia','Vacinas em dia','Castrado','Problema no coração']};
@@ -907,6 +934,50 @@ function extras(db,tipo){
  return db;
 }
 const CONS={odonto:['CRO-SP 41.207','CRO-SP 58.913'],vet:['CRMV-SP 22.614','CRMV-SP 31.058'],fisio:['CREFITO-3 187.442-F','CREFITO-3 203.119-F'],estetica:['','']};
+
+// ---------- perfis e acesso (demonstração) ----------
+const PERFIS={
+ dono:{rot:'Dono da clínica',quem:()=>T().profs[0],prof:0,telas:['painel','agenda','pacientes','financeiro','estoque','procs','online','priv','acessos'],pront:true,inicio:'painel',desc:'Vê tudo: caixa, comissões, preços e o registro de acessos.'},
+ prof:{rot:'Profissional',quem:()=>T().profs[1],prof:1,telas:['agenda','pacientes','online','priv'],pront:true,inicio:'agenda',desc:'Vê a agenda, os pacientes e o prontuário. Não vê o caixa nem os preços.'},
+ recep:{rot:'Recepção',quem:()=>'Carla Nunes',prof:null,telas:['agenda','pacientes','estoque','online','priv'],pront:false,inicio:'agenda',desc:'Marca consultas, cadastra pacientes e faz orçamentos. Não abre o prontuário nem o caixa.'}};
+const PF=()=>PERFIS[S.user];
+const ini=n=>n.replace(/^Dra?\.\s*/,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const pode=t=>!!S.user&&PF().telas.includes(t);
+const agoraTxt=()=>{const d=new Date();return `${dShort(HOJE)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function registra(acao,pac){if(!S.user)return;S.db.log.unshift({q:agoraTxt(),u:PF().quem(),r:PF().rot,acao,pac:pac||null})}
+function logIni(db,tipo){const T0=TIPOS[tipo],pc=db.pac,ont=dShort(addD(HOJE,-1));
+ db.log=[
+  {q:`${ont} 17:42`,u:T0.profs[1],r:'Profissional',acao:'Abriu o prontuário',pac:pc[0].id},
+  {q:`${ont} 16:05`,u:'Carla Nunes',r:'Recepção',acao:'Fez orçamento',pac:pc[4].id},
+  {q:`${ont} 14:30`,u:'Carla Nunes',r:'Recepção',acao:'Abriu a ficha',pac:pc[2].id},
+  {q:`${ont} 11:12`,u:T0.profs[0],r:'Dono da clínica',acao:'Salvou anotação no prontuário',pac:pc[0].id},
+  {q:`${ont} 08:01`,u:T0.profs[0],r:'Dono da clínica',acao:'Entrou no sistema',pac:null}];
+ return db}
+function login(){
+ return `<div class="lg-wrap"><div class="lg-card"><div class="lg-top"><i>C</i><div><h1>Clínica Exemplo</h1><small>Entrar no sistema</small></div></div>
+ <p class="demo">Login de demonstração: escolha um perfil para ver o que cada pessoa da clínica enxerga. Não digite senha.</p>
+ <div class="lg-perfis">${Object.entries(PERFIS).map(([k,p])=>`<button data-a="entrar" data-v="${k}"><span class="av s">${esc(ini(p.quem()))}</span><span><b>${p.rot}</b><small>${esc(p.quem())}</small><em>${p.desc}</em></span></button>`).join('')}</div>
+ <p class="mut sm">No sistema de verdade, cada pessoa entra com o próprio e-mail, senha e um código no celular, e o dono decide o que cada uma pode ver.</p>
+ <div class="lg-tipo"><span class="mut sm">Tipo de clínica da demonstração</span><select id="lgTipo">${Object.entries({odonto:'Odontologia',vet:'Veterinária',estetica:'Estética',fisio:'Fisioterapia'}).map(([k,v])=>`<option value="${k}" ${S.tipo===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <p class="mut sm"><button class="lnk" data-a="privlg">Privacidade</button></p></div></div>`;
+}
+function semAcesso(){return `<div class="bx vazio2"><h2>Sem acesso</h2><p class="mut">O perfil ${PF().rot.toLowerCase()} não pode ver esta tela. Quem libera é o dono da clínica.</p></div>`}
+function acessos(){
+ return `<div class="bx"><div class="hd"><h2>Registro de acessos</h2><span class="mut sm">quem abriu o quê, e quando</span></div>
+ <p class="mut sm" style="margin:-4px 0 12px">Na clínica de verdade este registro não pode ser apagado e fica guardado para mostrar à clínica ou à autoridade de dados (ANPD) se alguém perguntar.</p>
+ <div class="tw"><table><thead><tr><th>Quando</th><th>Quem</th><th>Perfil</th><th>O que fez</th><th>Paciente</th></tr></thead><tbody>
+ ${S.db.log.map(l=>`<tr><td class="num">${esc(l.q)}</td><td>${esc(l.u)}</td><td class="mut">${esc(l.r)}</td><td>${esc(l.acao)}</td><td>${l.pac&&P(l.pac)?esc(P(l.pac).nome):'<span class="mut">—</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function modalCopia(id){
+ const p=P(id),an=p.anam||{m:{}},feitos=S.db.ags.filter(a=>a.pac===id&&a.st==='realizado').sort((a,b)=>b.d.localeCompare(a.d));
+ registra('Gerou cópia da ficha',id);
+ abrir(`<div class="copia"><div class="mh"><span><h2>Cópia da ficha de ${esc(p.nome)}</h2><small>Clínica Exemplo, gerada em ${agoraTxt()} por ${esc(PF().quem())}</small></span></div>
+ <dl><div><dt>Telefone</dt><dd>${esc(p.tel)}</dd></div>${p.nasc?`<div><dt>Nascimento</dt><dd>${esc(p.nasc)}</dd></div>`:''}${vet()?`<div><dt>Tutor</dt><dd>${esc(p.tutor)}</dd></div>`:`<div><dt>Convênio</dt><dd>${esc(p.conv||'Particular')}</dd></div>`}</dl>
+ <h3>${vet()?'Ficha de saúde':'Anamnese'}</h3><p>${Object.keys(an.m||{}).length?Object.keys(an.m).map(esc).join(', ')+'.':'Nada marcado.'}${an.al?` Alergia: ${esc(an.al)}.`:''}${an.rem?` Remédios: ${esc(an.rem)}.`:''}</p>${an.obs?`<p>${esc(an.obs)}</p>`:''}
+ <h3>Anotações</h3>${feitos.map(a=>(S.db.notas[a.id]||[]).map(n=>`<p><b>${dShort(a.d)}, ${esc(PR(a.proc).nome)}:</b> ${esc(n.txt)} <small>(${esc(T().profs[n.prof])}${CONS[S.tipo][n.prof]?', '+CONS[S.tipo][n.prof]:''})</small></p>`).join('')).join('')||'<p class="mut">Sem anotações.</p>'}
+ <p class="mut sm">O paciente tem direito a receber uma cópia dos próprios dados. Em veterinária, a cópia vai ao tutor em até 5 dias úteis.</p>
+ <div class="acts"><button class="btn g" data-a="imprimir">Imprimir ou salvar em PDF</button><button class="btn q" data-a="fechar">Fechar</button></div></div>`);
+}
 const comMes=m=>T().profs.reduce((s,_,i)=>s+doMesP(m,i)*(S.db.com[i]||0)/100,0);
 const doMesP=(m,i)=>S.db.ags.filter(a=>a.d.startsWith(m)&&a.st==='realizado'&&a.valor>0&&a.prof===i).reduce((s,a)=>s+a.valor,0);
 const pct=x=>Math.min(100,Math.max(0,typeof x==='number'?x:(numv(x)||0)));
@@ -949,18 +1020,19 @@ function nav(){
  const fpm=doMes(pm).reduce((s,a)=>s+a.valor,0);
  const k=v=>v>=1000?`+${(v/1000).toFixed(1).replace('.',',')}k`:`+${v}`;
  const al=alertas().length,sum=S.db.pac.filter(p=>p.ultima&&!S.db.ags.some(a=>a.pac===p.id&&a.st==='realizado')).length;
- const tiles=TELAS;
+ const tiles=TELAS.filter(([id])=>pode(id)),dono=S.user==='dono';
  $('nav').innerHTML=`<div class="logo"><i>C</i><span class="lg"><b>Clínica Exemplo</b><small>${({odonto:'Odontologia',vet:'Veterinária',estetica:'Estética',fisio:'Fisioterapia'})[S.tipo]}</small></span><span class="col">${ic('painelL')}</span></div>
+ <div class="quem"><span class="av s">${esc(ini(PF().quem()))}</span><span><b>${esc(PF().quem())}</b><small>${PF().rot}</small></span><button data-a="sair" title="Trocar perfil" aria-label="Trocar perfil">Trocar</button></div>
  <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente</button>
  <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'||id==='procs'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
- <div class="grp"><div class="gt">Gestão</div> <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>
- <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
- <button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i title="Repasses a receber">${(()=>{const v=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').reduce((s,a)=>s+a.valor,0);return v?(v/1000).toFixed(1).replace('.',',')+'k':''})()}</i></button>
+ <div class="grp"><div class="gt">Gestão</div>${dono?`<button class="lrow" data-a="tela" data-v="acessos" ${S.tela==='acessos'?'aria-current="page"':''}>${ic('escudo')}Registro de acessos</button>`:''} ${pode('estoque')?`<button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':''}" title="${al?al+' alertas':'Tudo em ordem'}">${al?al+(al>1?' alertas':' alerta'):''}</i></button>`:''}
+ ${dono?`<button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>`:''}
+ ${dono?`<button class="lrow" data-a="procs" data-v="conv" ${S.tela==='procs'&&S.procTab==='conv'?'aria-current="page"':''}>${ic('conv')}Convênios<i title="Repasses a receber">${(()=>{const v=S.db.ags.filter(a=>a.conv&&!a.pago&&a.st==='realizado').reduce((s,a)=>s+a.valor,0);return v?(v/1000).toFixed(1).replace('.',',')+'k':''})()}</i></button>`:''}
  <button class="lrow" data-a="tela" data-v="online" ${S.tela==='online'?'aria-current="page"':''}>${ic('link')}Agendamento online<i title="Pedidos esperando confirmação">${S.db.ags.filter(a=>a.online&&a.st==='agendado'&&!passou(a.d,a.t)).length||''}</i></button>
- <button class="lrow" data-a="margem">${ic('margem')}Custo e margem</button>
- <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button></div>
- <div class="grp"><div class="gt">Meses</div>
- <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div></div>
+ ${dono?`<button class="lrow" data-a="margem">${ic('margem')}Custo e margem</button>`:''}
+ ${dono?`<button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i title="${sum} pacientes">${sum||''}</i></button>`:''}</div>
+ ${dono?`<div class="grp"><div class="gt">Meses</div>
+ <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div></div>`:''}
  <div class="grp"><div class="gt">Próximas consultas</div>
  <div class="plist2">${prox.map(a=>`<button data-a="ver" data-v="${a.id}"><i style="background:${CORP[a.prof]}"></i><span>${esc(P(a.pac).nome)}</span><small>${a.d===ymd(agora)?'hoje':dShort(a.d).slice(0,5)} ${hm(a.t)}</small></button>`).join('')||'<p class="mut sm">Nada marcado.</p>'}</div></div>
  <div class="sumcard"><small>Faturado no mês</small><div><b class="num">${brl0(fat)}</b><span class="num">${brl0(rec)} recebido</span></div></div>
@@ -1075,8 +1147,11 @@ function prontuario(p,feitos){
  <label>Observações<textarea data-p="${p.id}" data-anf="obs" rows="2" placeholder="${vet()?'Comportamento, cuidados no manejo':'Medos, preferências, cuidados'}">${esc(an.obs||'')}</textarea></label>
  ${od?`<h3>Mapa dos dentes</h3><p class="mut sm" style="margin:-4px 0 10px">Clique no dente para mudar a situação.</p><div class="odg">${DENTES.map(r=>`<div class="odr">${r.map(n=>`<button class="dte ${dn[n]||''}" data-a="dente" data-v="${n}" data-p="${p.id}" title="${n}: ${DST.find(x=>x[0]===(dn[n]||''))[1]}"><i></i><span>${n}</span></button>`).join('')}</div>`).join('')}</div>
  <div class="leg">${DST.slice(1).map(([k,l])=>`<span class="dl ${k}"><i></i>${l}</span>`).join('')}</div>`:''}
- <h3>Anotações das consultas</h3><p class="mut sm" style="margin:-4px 0 10px">Anotações não são apagadas. Para corrigir, escreva uma nova.</p>
- ${feitos.length?feitos.slice(0,6).map(nota).join(''):'<p class="mut">Nenhuma consulta concluída ainda.</p>'}</div>`;
+ <h3>Autorizações</h3><label class="ck"><input type="checkbox" data-p="${p.id}" data-aut="fotos" ${(p.aut||{}).fotos?'checked':''}><span>Autoriza usar fotos de antes e depois na divulgação da clínica</span></label><p class="mut sm" style="margin:2px 0 0 24px">Separada do atendimento. O paciente pode retirar quando quiser.</p>
+ <h3>Anotações das consultas</h3><p class="mut sm" style="margin:-4px 0 10px">Anotações não são apagadas. Para corrigir, escreva uma nova. ${PF().prof==null?'':`Você assina como ${esc(PF().quem())}.`}</p>
+ ${feitos.length?feitos.slice(0,6).map(nota).join(''):'<p class="mut">Nenhuma consulta concluída ainda.</p>'}
+ <div class="guarda">${ic('escudo')}<div><b>Guarda do prontuário</b><small>Fica guardado por no mínimo 20 anos depois do último registro e não tem botão de apagar. No sistema de verdade, cada anotação é assinada com certificado digital ICP-Brasil.</small></div><button class="btn s" data-a="copia" data-v="${p.id}">${ic('doc')}Cópia para o paciente</button></div>
+ <h3>Quem abriu esta ficha</h3>${(()=>{const l=S.db.log.filter(x=>x.pac===p.id).slice(0,5);return l.length?`<ul class="lgl">${l.map(x=>`<li><span class="num">${esc(x.q)}</span> ${esc(x.u)}, ${esc(x.r.toLowerCase())}: ${esc(x.acao.toLowerCase())}</li>`).join('')}</ul>`:'<p class="mut sm">Ninguém ainda.</p>'})()}</div>`;
 }
 function pacientes(){
  const q=S.busca.toLowerCase();
@@ -1097,10 +1172,10 @@ function pacientes(){
   <div class="fn"><div><small>Telefone</small><b class="num">${esc(sel.tel)}</b></div><div><small>Última visita</small><b>${ult?dShort(ult):'Nenhuma'}</b></div><div><small>Atendimentos</small><b>${feitos.length}</b></div><div><small>${deve?'Em aberto':'Total pago'}</small><b style="color:${deve?'var(--amb-t)':'inherit'}">${brl0(deve||gasto)}</b></div></div>
   ${fam.length?`<div class="fam"><span class="mut sm">Outros animais de ${esc(sel.tutor)}</span><div class="chips" style="margin-top:8px">${fam.map(p=>`<button class="chip" data-a="pac" data-v="${p.id}">${av(p,'s')}${esc(p.nome)}</button>`).join('')}</div></div>`:''}`;
   const nO=S.db.orcs.filter(o=>o.pac===sel.id&&o.st==='aberto').length;
-  const ft=`<div class="ftab"><div class="tabs"><button data-a="ftab" data-v="cons" class="${S.fTab==='cons'?'on':''}">Consultas</button><button data-a="ftab" data-v="orc" class="${S.fTab==='orc'?'on':''}">Orçamentos${nO?` <em>${nO}</em>`:''}</button><button data-a="ftab" data-v="pront" class="${S.fTab==='pront'?'on':''}">Prontuário</button></div></div>`;
+  const ft=`<div class="ftab"><div class="tabs"><button data-a="ftab" data-v="cons" class="${S.fTab==='cons'?'on':''}">Consultas</button><button data-a="ftab" data-v="orc" class="${S.fTab==='orc'?'on':''}">Orçamentos${nO?` <em>${nO}</em>`:''}</button>${PF().pront?`<button data-a="ftab" data-v="pront" class="${S.fTab==='pront'?'on':''}">Prontuário</button>`:''}</div></div>`;
   const cons=`<div class="hist"><h3>Próximas consultas</h3>${fut.length?`<ul class="tline">${fut.map(a=>li(a,1)).join('')}</ul>`:'<p class="mut">Nada marcado.</p>'}
   <h3>Histórico</h3>${pas.length?`<ul class="tline">${pas.slice(0,10).map(a=>li(a,0)).join('')}</ul>`:'<p class="mut">Sem atendimentos nos últimos meses.</p>'}</div>`;
-  ficha+=ft+(S.fTab==='orc'?orcamentos(sel):S.fTab==='pront'?prontuario(sel,feitos):cons)+'</div>';
+  ficha+=ft+(S.fTab==='orc'?orcamentos(sel):S.fTab==='pront'&&PF().pront?prontuario(sel,feitos):cons)+'</div>';
  }
  return `<div class="pc"><div class="pl"><div style="display:flex;gap:8px"><div class="busca" style="flex:1">${ic('busca')}<input id="busca" type="search" placeholder="${vet()?'Animal ou tutor':'Nome do paciente'}" value="${esc(S.busca)}" aria-label="Buscar"></div><button class="btn g" data-a="novopac" aria-label="Novo cadastro">${ic('mais')}</button></div>
  <div class="lst">${lista.map(p=>`<button data-a="pac" data-v="${p.id}" class="${sel&&sel.id===p.id?'on':''}">${av(p,'s')}<span><b>${esc(p.nome)}</b><small>${vet()?esc(p.tutor):esc(p.tel)}</small></span></button>`).join('')}</div>
@@ -1319,8 +1394,8 @@ function modalEstoque(id,modo){
 }
 
 // ---------- desenhar ----------
-const TELA={agenda,pacientes,financeiro,estoque,painel,procs,online,priv};
-const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início',online:'Agendamento online',priv:'Privacidade'};
+const TELA={agenda,pacientes,financeiro,estoque,painel,procs,online,priv,acessos};
+const TIT={procs:()=>S.procTab==='conv'?'Convênios':'Procedimentos e valores',agenda:'Agenda',pacientes:()=>vet()?'Animais e tutores':'Pacientes',financeiro:'Caixa',estoque:'Estoque',painel:'Início',online:'Agendamento online',priv:'Privacidade',acessos:'Registro de acessos'};
 
 // ---------- agendamento online ----------
 const FERIADO=d=>['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].includes(d.slice(5));
@@ -1340,7 +1415,7 @@ function online(){
   ${pr?`<h3>2. Escolha o dia</h3><div class="odias">${diasOnline().map(d=>{const dd=pd(d);return `<button data-a="odia" data-v="${d}" class="${o.d===d?'on':''}"><small>${DIAS[dd.getDay()].slice(0,3)}</small><b>${dd.getDate()}</b></button>`}).join('')}</div>`:''}
   ${pr&&o.d?`<h3>3. Horários livres</h3>${hs.length?`<div class="ohr">${hs.map(([t,p])=>`<button data-a="ohora" data-v="${t}" data-p="${p}" class="${o.t===t?'on':''}">${hm(t)}</button>`).join('')}</div>`:'<p class="mut sm">Esse dia está cheio. Escolha outro.</p>'}`:''}
   ${pr&&o.d&&o.t!=null?`<h3>4. Seus dados</h3><div class="odados">${vet()?`<label>Nome do animal<input id="oPet" data-onl="pet" value="${esc(o.pet||'')}" autocomplete="off"></label>`:''}<label>${vet()?'Seu nome':'Nome completo'}<input id="oNome" data-onl="nome" value="${esc(o.nome||'')}" autocomplete="off"></label><label>Telefone<input id="oTel" data-onl="tel" value="${esc(o.tel||'')}" inputmode="tel" autocomplete="off"></label>
-  <p class="demo">Demonstração: não digite dados reais.</p><button class="btn g" data-a="opedir">Pedir horário</button></div>`:''}`}
+  <p class="demo">Demonstração: não digite dados reais.</p><p class="oaviso">Paciente menor de idade? Quem faz o pedido é o responsável.</p><p class="oaviso">Ao pedir o horário, você concorda com o <button class="lnk" data-a="tela" data-v="priv">aviso de privacidade</button> da clínica.</p><button class="btn g" data-a="opedir">Pedir horário</button></div>`:''}`}
  return `<div class="onl"><div class="ocol"><div class="olink">${ic('link')}<div><b>clinicaexemplo.com.br/agendar</b><small>Este é o link que a clínica coloca no Instagram, no Google e no site. O paciente marca sozinho, a qualquer hora, e o pedido aparece aqui.</small></div></div>
  <div class="fone" aria-label="Como o paciente vê a página"><div class="ftop"><i>C</i><span><b>Clínica Exemplo</b><small>Marque sua consulta</small></span></div><div class="fbody">${pg}</div></div></div>
  <div class="bx opeds"><div class="hd"><h2>Pedidos que chegaram</h2><span class="mut sm">${pend.length} para confirmar</span></div>
@@ -1349,8 +1424,11 @@ function online(){
 }
 function priv(){return `<article class="priv bx"><h2>Privacidade nesta demonstração</h2><p>Atualizado em 27 de dezembro de 2026.</p><p><b>Isto é uma demonstração.</b> As clínicas, os pacientes, os profissionais e os valores que aparecem aqui são fictícios. Este site não atende pacientes e não marca consultas de verdade.</p><p><b>Não digite dados reais.</b> Use nomes e telefones inventados para testar. Não coloque informações de saúde, documentos ou contatos de pessoas de verdade.</p><p><b>O que acontece com o que você digita.</b> O que você digita fica apenas na página aberta no seu navegador. Não enviamos nem guardamos essas informações, e elas somem quando você recarrega ou fecha a página.</p><p><b>O que fica salvo no seu aparelho.</b> Só a sua escolha entre tema claro e escuro. Você pode apagá-la limpando os dados do site no navegador. Não usamos cookies, anúncios nem ferramentas que acompanham sua navegação.</p><p><b>Serviços de outras empresas.</b> O site fica hospedado no GitHub, que registra o endereço IP de quem visita, por segurança. As letras do site são carregadas do Google, que também recebe o seu endereço IP. Essas empresas seguem as próprias políticas de privacidade e podem tratar esses dados fora do Brasil.</p><p><b>Seus direitos.</b> A Lei Geral de Proteção de Dados (LGPD) garante a você o direito de saber se há dados seus, ver, corrigir e pedir a exclusão deles. Se achar que esse direito não foi respeitado, você também pode procurar a Autoridade Nacional de Proteção de Dados, em gov.br/anpd.</p><p><b>Contato.</b> Responsável: Demonstração. E-mail: demonstracao@example.com. Este é um endereço de exemplo e não recebe mensagens. Para falar com alguém, procure a pessoa que apresentou esta demonstração a você.</p><p><b>Mudanças.</b> Se a demonstração passar a guardar dados, este texto será atualizado antes.</p></article>`}
 function render(keep){
+ document.body.classList.toggle('sem-login',!S.user);
+ if(!S.user){$('nav').innerHTML='';$('main').innerHTML=login();$('titulo').textContent='Entrar';return}
+ if(!pode(S.tela))S.tela=PF().inicio;
  nav();$('tipo').value=S.tipo;const t=TIT[S.tela];$('titulo').textContent=typeof t==='function'?t():t;
- const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]()+`<footer class="rod">Demonstração com dados fictícios. Nada do que você digita é enviado ou guardado. <button data-a="tela" data-v="online">Página de agendamento online</button> <button data-a="tela" data-v="priv">Privacidade</button></footer>`;$('main').scrollTop=keep?st:0;
+ const st=$('main').scrollTop;$('main').innerHTML=TELA[S.tela]()+`<footer class="rod"><span>Entrou como <b>${esc(PF().quem())}</b>, ${PF().rot.toLowerCase()}.</span> <button data-a="sair">Trocar perfil</button> <span>Demonstração com dados fictícios. Nada do que você digita é enviado ou guardado.</span> <button data-a="tela" data-v="online">Página de agendamento online</button> <button data-a="tela" data-v="priv">Privacidade</button></footer>`;$('main').scrollTop=keep?st:0;
  if(S.raw)for(const k in S.raw){const el=$(k);if(el)el.value=S.raw[k]}roArea.disconnect();const ar=$('area');if(ar){roArea.observe(ar);desenhaArea()}simular();
 }
 
@@ -1388,18 +1466,24 @@ document.addEventListener('click',e=>{
    if(v==='realizado'){baixa(ag);toast(`Atendimento concluído. Insumos baixados do estoque${ag.valor?' e '+brl(ag.valor)+' lançado no caixa':''}.`)}
    else toast({confirmado:'Presença confirmada.',cancelado:'Consulta cancelada. O horário ficou livre.',faltou:'Falta registrada.'}[v]);
    fechar();break}
-  case 'pac':S.pacSel=v;break;
+  case 'pac':S.pacSel=v;registra('Abriu a ficha',v);break;
   case 'mes':{const[y,m]=S.mes.split('-').map(Number),d=new Date(y,m-1+ +v,1);S.mes=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;break}
   case 'etab':S.estTab=v;break;
-  case 'ftab':S.fTab=v;break;
+  case 'ftab':S.fTab=v;if(v==='pront'){const q=S.busca.toLowerCase(),l=S.db.pac.filter(p=>(p.nome+' '+(p.tutor||'')).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome)),sel=P(S.pacSel)||l[0];sel&&registra('Abriu o prontuário',sel.id)}break;
+  case 'entrar':S.user=v;S.tela=PERFIS[v].inicio;S.fTab='cons';registra('Entrou no sistema');keep=false;try{history.replaceState(null,'','#'+S.tela)}catch(_){}break;
+  case 'sair':registra('Saiu do sistema');S.user=null;keep=false;fechar();break;
+  case 'privlg':S.user='recep';S.tela='priv';render();S.user=null;{const m=$('main');m.innerHTML=priv()+'<p style="margin-top:16px"><button class="btn" data-a="voltalg">Voltar para a entrada</button></p>';document.body.classList.add('sem-login','lg-priv')}return;
+  case 'voltalg':document.body.classList.remove('lg-priv');break;
+  case 'copia':modalCopia(v);return;
+  case 'imprimir':window.print();return;
   case 'orcadd':{const q=Math.max(1,Math.min(50,parseInt($('oQtd').value)||1)),id=$('oProc').value,ex=S.orc.itens.find(i=>i.proc===id);if(ex)ex.q+=q;else S.orc.itens.push({proc:id,q});break}
   case 'orcdel':S.orc.itens.splice(+v,1);break;
   case 'orclimpa':S.orc.itens=[];S.orc.desc='';delete (S.raw||{}).oDesc;break;
-  case 'orcsave':{if(!S.orc.itens.length)return;S.db.orcs.push({id:'o'+Date.now(),pac:S.orc.pac,d:HOJE,itens:S.orc.itens,desc:pct(S.orc.desc),st:'aberto'});S.orc={pac:S.orc.pac,itens:[],desc:''};if(S.raw)delete S.raw.oDesc;toast('Orçamento salvo. Agora é só o paciente aprovar.');break}
-  case 'orcok':{const o=S.db.orcs.find(x=>x.id===v),[n,L]=aprovaOrc(o);toast(n?`Orçamento aprovado. ${n} ${n>1?'consultas marcadas':'consulta marcada'}, a primeira em ${dShort(L.d).slice(0,5)} às ${hm(L.t)}.`:'Orçamento aprovado, mas não achei horário livre.');break}
+  case 'orcsave':{if(!S.orc.itens.length)return;registra('Fez orçamento',S.orc.pac);S.db.orcs.push({id:'o'+Date.now(),pac:S.orc.pac,d:HOJE,itens:S.orc.itens,desc:pct(S.orc.desc),st:'aberto'});S.orc={pac:S.orc.pac,itens:[],desc:''};if(S.raw)delete S.raw.oDesc;toast('Orçamento salvo. Agora é só o paciente aprovar.');break}
+  case 'orcok':{const o=S.db.orcs.find(x=>x.id===v),[n,L]=aprovaOrc(o);registra('Aprovou orçamento',o.pac);toast(n?`Orçamento aprovado. ${n} ${n>1?'consultas marcadas':'consulta marcada'}, a primeira em ${dShort(L.d).slice(0,5)} às ${hm(L.t)}.`:'Orçamento aprovado, mas não achei horário livre.');break}
   case 'orcno':S.db.orcs.find(x=>x.id===v).st='recusado';toast('Orçamento marcado como não aprovado.');break;
   case 'dente':{const p=P(b.dataset.p);p.dentes=p.dentes||{};const k=DST.map(x=>x[0]),i=(k.indexOf(p.dentes[v]||'')+1)%k.length;if(k[i])p.dentes[v]=k[i];else delete p.dentes[v];break}
-  case 'nota':{const t=$('nt-'+v),txt=t&&t.value.trim();if(!txt){t&&t.focus();toast('Escreva a anotação primeiro.');return}const ag=S.db.ags.find(x=>x.id===v),l=S.db.notas[v]=S.db.notas[v]||[];l.push({txt,d:HOJE,prof:ag.prof,cor:l.length>0});toast('Anotação salva.');break}
+  case 'nota':{const t=$('nt-'+v),txt=t&&t.value.trim();if(!txt){t&&t.focus();toast('Escreva a anotação primeiro.');return}const ag=S.db.ags.find(x=>x.id===v),l=S.db.notas[v]=S.db.notas[v]||[];l.push({txt,d:HOJE,prof:PF().prof??ag.prof,cor:l.length>0});registra('Salvou anotação no prontuário',ag.pac);toast('Anotação salva.');break}
   case 'oproc':S.onl={passo:1,proc:v,nome:S.onl.nome,tel:S.onl.tel,pet:S.onl.pet};break;
   case 'odia':S.onl.d=v;S.onl.t=null;break;
   case 'ohora':S.onl.t=+v;S.onl.pr=+b.dataset.p;break;
@@ -1435,7 +1519,7 @@ document.addEventListener('submit',e=>{
   if(f.dataset.m==='entrada'){i.qtd+=q;const v=$('eVal').value;if(v)i.val=v;toast(`Entrada de ${q} ${i.un} registrada.`)}else{const dif=q-i.qtd;i.qtd=q;toast(`Contagem salva: ${dif>=0?'+':''}${fq(dif)} ${i.un} em relação ao sistema.`)}}
  fechar();render(true);
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.anam!==undefined){const p=P(el.dataset.p);p.anam=p.anam||{m:{}};p.anam.m=p.anam.m||{};if(el.checked)p.anam.m[el.dataset.anam]=1;else delete p.anam.m[el.dataset.anam];render(true)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='lgTipo'){S=novoEstado(el.value);render();return}if(el.dataset&&el.dataset.aut){const p=P(el.dataset.p);p.aut=p.aut||{};p.aut[el.dataset.aut]=el.checked;registra(el.checked?'Registrou autorização de fotos':'Retirou autorização de fotos',p.id);render(true);return}if(el.dataset&&el.dataset.anam!==undefined)registra('Alterou a anamnese',el.dataset.p);if(el.dataset&&el.dataset.anam!==undefined){const p=P(el.dataset.p);p.anam=p.anam||{m:{}};p.anam.m=p.anam.m||{};if(el.checked)p.anam.m[el.dataset.anam]=1;else delete p.anam.m[el.dataset.anam];render(true)}});
 document.addEventListener('input',e=>{
  if(e.target.matches&&e.target.matches('[data-num]')){const el=e.target,p=el.selectionStart,v=el.value;let o='',sep=false,rm=0;for(let k=0;k<v.length;k++){const ch=v[k];if(ch>='0'&&ch<='9')o+=ch;else if(ch===','&&!sep&&el.id!=='eQtd'){o+=',';sep=true}else if(k<p)rm++}if(o!==v){el.value=o;try{el.setSelectionRange(p-rm,p-rm)}catch(_){}}}
  if(e.target.id==='simPreco'){S.simPreco=e.target.value;simular()}
@@ -1451,7 +1535,7 @@ aplicaTema((()=>{try{return localStorage.getItem('tema')}catch(_){}})()||'escuro
 $('tema').addEventListener('click',()=>aplicaTema(document.documentElement.dataset.tema==='claro'?'escuro':'claro'));
 document.addEventListener('wheel',e=>{if(e.target.matches&&e.target.matches('input[type=number]')&&document.activeElement===e.target)e.target.blur()},{passive:true});
 document.addEventListener('keydown',e=>{if((e.key==='ArrowUp'||e.key==='ArrowDown')&&e.target.matches&&e.target.matches('input[type=number]'))e.preventDefault()});
-$('tipo').addEventListener('change',e=>{S=novoEstado(e.target.value);render()});
+$('tipo').addEventListener('change',e=>{const u=S.user,t=S.tela;S=novoEstado(e.target.value);S.user=u;S.tela=t;if(u)registra('Entrou no sistema');render()});
 document.addEventListener('change',e=>{if(e.target.id==='simProc'){S.simProc=e.target.value;S.simPreco=PR(e.target.value).preco;$('simPreco').value=S.simPreco;simular()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TELA[h]&&S.tela!==h){S.tela=h;render()}});
 
