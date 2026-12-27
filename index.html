@@ -503,6 +503,22 @@ nav.side .meses button:hover{background:#1a1c1c}
 .st{border-radius:5px}
 @media(max-width:1100px){.hoje .wrap{grid-template-columns:1fr}}
 @media(max-width:860px){.app{padding:0;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.main{margin:0;border-radius:0;border:0}nav.side .lrow,nav.side .meses,nav.side .sbusca,nav.side .dash,nav.side .logo,nav.side .sumcard,nav.side .stit,nav.side .plist2{display:none}nav.side{flex-direction:row;padding:6px}.demo{display:none}nav.side .tiles button.mob{display:flex}nav.side{background:var(--side);border-top:1px solid var(--ln)}.lrow,.meses{display:none}.hoje .vals{grid-template-columns:1fr 1fr}.tipo{margin-left:0}header.top .btn.g{display:none}}
+
+/* v3: layout mais organizado */
+.fin2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-bottom:14px;align-items:stretch}
+.bx .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.bx .hd h2{margin:0}
+.rl{margin:0}.rl .l{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--ln)}
+.rl .l dt{color:var(--mut)}.rl .l dd{margin:0;font-weight:600}.rl .ar dd{color:var(--amb-t)}
+.rl .tot{border-bottom:0;padding-top:12px}.rl .tot dt{color:var(--tx);font-weight:600}.rl .tot dd{font-size:18px;font-weight:700;color:var(--gr-t)}
+.h3{font-size:13px;font-weight:600;margin:18px 0 2px}
+.devem .dv{padding:9px 0}
+.graf2{margin-bottom:14px}.graf2 .cols{height:150px}
+.catb>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2,.kpis,.hoje{margin-bottom:14px}
+@media(max-width:1000px){.fin2{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpis .kc{padding:12px}.kpis .kc b{font-size:16px}.kpis .kc span{font-size:11px}.bx .hd .mut{display:none}}
+@media(max-width:860px){.g2{grid-template-columns:1fr!important}.catb{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em}}
+.catb{grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3em;margin-bottom:14px}
 </style>
 
 
@@ -789,16 +805,23 @@ function financeiro(){
  const prof=T().profs.map((p,i)=>[p,all.filter(a=>a.prof===i).reduce((s,a)=>s+a.valor,0)]);
  const cores=['var(--ind)','var(--blue)'];
  const devem=pend.sort((a,b)=>a.d.localeCompare(b.d));
+ const rec=tot-aRec;
  return `<div class="agbar"><div class="dia"><h2>${cap(MESES[mm-1])} de ${y}</h2></div><button class="btn s" data-a="mes" data-v="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="btn s" data-a="mes" data-v="1" aria-label="Próximo mês">${ic('dir')}</button></div>
- <div class="fin"><div class="rec"><h2>Fechamento do mês</h2><div class="sub">${all.length} atendimentos cobrados</div><dl>
+ <div class="kpis">
+ <div class="kc hl"><small>Lucro do mês</small><b class="num">+${brl(tot-cst)}</b><span>faturado menos insumos</span></div>
+ <div class="kc"><small>Faturado</small><b class="num up">+${brl(tot)}</b><span>${all.length} atendimentos</span></div>
+ <div class="kc"><small>Já recebido</small><b class="num">${brl(rec)}</b><span>${tot?Math.round(rec/tot*100):0}% do faturado</span></div>
+ <div class="kc"><small>A receber</small><b class="num" style="color:var(--amb-t)">${brl(aRec)}</b><span>${pend.length} em aberto</span></div></div>
+ <div class="fin2">
+ <div class="bx"><div class="hd"><h2>Fechamento do mês</h2><span class="mut sm">por forma de pagamento</span></div><dl class="rl">
  ${forma.map(([f,v])=>`<div class="l"><dt>${f}</dt><dd class="num">${brl(v)}</dd></div>`).join('')}
- <hr><div class="l ar"><dt>Ainda a receber</dt><dd class="num">${brl(aRec)}</dd></div>
- <div class="l"><dt>Custo dos insumos usados</dt><dd class="num">− ${brl(cst)}</dd></div><hr>
- <div class="l tot"><dt>Faturado no mês</dt><dd class="num">${brl(tot)}</dd></div></dl></div>
- <div><div class="devem"><h2>Quem está devendo</h2>${devem.slice(0,7).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
- ${devem.length>7?`<p class="mut sm">E mais ${devem.length-7} em aberto.</p>`:''}</div>
- <div class="graf"><h2>Faturamento por dia</h2>${grafDias(m)}</div>
- <div class="graf"><h2>Por profissional</h2><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div></div></div></div>
+ <div class="l ar"><dt>Ainda a receber</dt><dd class="num">${brl(aRec)}</dd></div>
+ <div class="l"><dt>Custo dos insumos</dt><dd class="num">− ${brl(cst)}</dd></div>
+ <div class="l tot"><dt>Faturado no mês</dt><dd class="num">${brl(tot)}</dd></div></dl>
+ <h3 class="h3">Por profissional</h3><div class="split">${prof.map(([p,v],i)=>`<i style="width:${tot?v/tot*100:0}%;background:${cores[i]}"></i>`).join('')}</div><div class="leg2">${prof.map(([p,v],i)=>`<span style="--c:${cores[i]}">${esc(p)}: <b>${brl(v)}</b></span>`).join('')}</div></div>
+ <div class="bx devem"><div class="hd"><h2>Quem está devendo</h2><span class="mut sm">${pend.length} em aberto</span></div>${devem.slice(0,6).map(a=>{const p=P(a.pac);return `<div class="dv">${av(p,'s')}<div class="who"><b>${esc(vet()?p.tutor:p.nome)}</b><small>${esc(PR(a.proc).nome)}${vet()?' de '+esc(p.nome):''}, ${dShort(a.d).slice(0,5)}</small></div><span class="v num">${brl0(a.valor)}</span><button class="btn s" data-a="pagar" data-v="${a.id}">Recebi</button></div>`}).join('')||'<p class="mut">Ninguém devendo neste mês.</p>'}
+ ${devem.length>6?`<p class="mut sm" style="margin-top:10px">E mais ${devem.length-6} em aberto.</p>`:''}</div></div>
+ <div class="bx graf2"><div class="hd"><h2>Faturamento por dia</h2><span class="mut sm">fins de semana em tom mais claro</span></div>${grafDias(m)}</div>
  <details class="all"><summary>Ver todos os ${all.length} atendimentos do mês</summary><div class="tw"><table><thead><tr><th>Data</th><th>${vet()?'Animal':'Paciente'}</th><th>Procedimento</th><th>Profissional</th><th class="r">Valor</th><th>Pagamento</th></tr></thead><tbody>
  ${all.sort((a,b)=>(b.d+hm(b.t)).localeCompare(a.d+hm(a.t))).map(a=>`<tr><td class="num">${dShort(a.d).slice(0,5)}</td><td>${esc(P(a.pac).nome)}</td><td>${esc(PR(a.proc).nome)}</td><td>${esc(prim(T().profs[a.prof]))}</td><td class="r num">${brl(a.valor)}</td><td>${a.pago?`<span class="pill ok">${esc(a.forma)}</span>`:`<span class="pill w">Em aberto</span>`}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
