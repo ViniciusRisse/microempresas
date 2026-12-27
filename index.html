@@ -6,7 +6,7 @@
 <title>Demonstração sistema para clínicas</title>
 <meta name="claude:search" content="Demonstração clicável de um sistema de gestão para clínicas e consultórios pequenos, com dados fictícios. Tem agenda do dia em linha do tempo com o próximo paciente em destaque, ficha do paciente (com tutor e animais na veterinária), fechamento do caixa do mês, estoque com medidores e margem de lucro por procedimento. Tema escuro com cartões arredondados, um cartão de destaque em verde-água, gráfico de área e tabela de últimos atendimentos, parecido com um software de clínica moderno.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f8f7,#0b1615);--card:light-dark(#ffffff,#122221);--sf:light-dark(#eaf2f1,#18302e);--ln:light-dark(#dfe9e7,#23403d);
@@ -548,6 +548,39 @@ nav.side .lrow,nav.side .tiles button span{white-space:nowrap}
 nav.side .plist2 button{padding-top:6px;padding-bottom:6px}
 @media(max-height:760px) and (min-width:861px){nav.side .stit:nth-of-type(2),nav.side .plist2{display:none}}
 nav.side .sumcard,nav.side .dash{display:none!important}
+
+/* v5: menos cara de modelo pronto. Tipografia de software, cantos discretos, status sem bolinha */
+body,button,input,select,textarea,h1,h2,h3,b,em,.sora,.kc b,.row .hr b,.prox .em,.prox .quem b,.logo b,.fn b,.pr .pc2,.hoje .vals b,.av,.livre b,.dv .v,.mini header b{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
+.num,td.r,.kc b,.v,output{font-variant-numeric:tabular-nums}
+:root{--bg:#0f1111;--card:#161919;--ln:#252a2a}
+h2{letter-spacing:-.005em}
+/* cantos */
+.bx,.kc,.hoje,.mov .tw,.tw,.ficha,.ir,.alr>div,.lado>*,nav.side .lrow,nav.side .tiles button,.sbusca,.tabs,.seg,.rowx,.row,.dv,.pr,.prox,.mini{border-radius:6px!important}
+.btn,.chip,input,select,.pin,.conv label,.tabs button,.seg button{border-radius:4px!important}
+/* status: texto colorido com traço lateral, sem bolinha nem pílula */
+.pill,.st{background:none!important;padding:0 0 0 8px!important;border-radius:0!important;border-left:2px solid currentColor;font-weight:600;font-size:12px;line-height:1.3}
+.pill::before{display:none!important}
+.pill.ok,.st.ok{color:var(--gr-t)}.st.w{color:var(--amb)}
+/* avatares neutros */
+.av{background:#232828!important;color:#c9d2d1!important;border-radius:6px!important;font-weight:600!important;letter-spacing:.02em}
+/* etiquetas de texto em caixa normal */
+.stit{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;color:#8a9493!important;font-weight:600!important}
+.meses .bd{background:none!important;color:var(--pe-t)!important;font-weight:600!important;font-size:11px!important;padding:0!important;text-transform:none}
+.demo{background:none!important;color:var(--mut)!important;border:1px solid var(--ln);border-radius:4px!important;font-weight:500}
+.tag2{border-radius:4px!important}
+/* tags da tabela como texto simples */
+.mov .tg span{background:none!important;padding:0!important;font-size:12px}
+.mov .tg span+span::before{content:"com ";color:var(--mut)}
+/* destaque em petróleo sem brilho */
+.kc.hl{background:#0d5f67!important;border-color:#0d5f67!important}
+.kc{box-shadow:none!important}
+/* menu: itens sem caixa individual, só separação por linha */
+nav.side .lrow{background:none!important;border:0!important;border-radius:4px!important;padding-left:8px!important}
+nav.side .lrow:hover,nav.side .lrow[aria-current]{background:#1a1e1e!important}
+nav.side .tiles button{background:#161919}
+.prox{background:#0d5f67!important}.prox::after{display:none!important}
+.prox .tag{background:none!important;color:rgba(255,255,255,.75)!important;padding:0!important;font-size:12px!important;font-weight:500!important}
+.tag2{background:none!important;border:0!important;color:var(--mut)!important;font-weight:500!important;padding:0!important}
 </style>
 
 
@@ -606,7 +639,7 @@ const hsh=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 function av(p,cl=''){
  const [b,f]=TONS[hsh(p.id+p.nome)%TONS.length];
  const inner=p.esp?`<svg viewBox="0 0 24 24">${BICHO[p.esp]||BICHO.Outro}</svg>`:esc(p.nome.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase());
- return `<span class="av ${cl}" style="background:light-dark(${b},${f}33);color:light-dark(${f},${b})" aria-hidden="true">${inner}</span>`;
+ return `<span class="av ${cl}" aria-hidden="true">${inner}</span>`;
 }
 const avProf=(i,cl='s')=>av({id:'prof'+i,nome:T().profs[i].replace(/^Dra?\. /,'')},cl);
 // ---------- dados de exemplo por tipo de clínica ----------
@@ -722,7 +755,7 @@ function nav(){
  <button class="lrow" data-a="margem">${ic('margem')}Custo e margem<i class="ok"></i></button>
  <button class="lrow" data-a="tela" data-v="painel">${ic('sino')}Chamar de volta<i class="${sum?'w':''}" title="${sum} pacientes"></i></button>
  <div class="stit">Meses</div>
- <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">ATUAL</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div>
+ <div class="meses"><button data-a="vermes" data-v="${m}">${ic('pasta')}${cap(MESES[+m.slice(5)-1])}<span class="bd">atual</span><span class="v">${k(fat)}</span></button><button data-a="vermes" data-v="${pm}">${ic('pasta')}${cap(MESES[+pm.slice(5)-1])}<span class="v">${k(fpm)}</span></button></div>
  <div class="stit">Próximas consultas</div>
  <div class="plist2">${prox.map(a=>`<button data-a="ver" data-v="${a.id}"><i style="background:${CORP[a.prof]}"></i><span>${esc(P(a.pac).nome)}</span><small>${a.d===ymd(agora)?'hoje':dShort(a.d).slice(0,5)} ${hm(a.t)}</small></button>`).join('')||'<p class="mut sm">Nada marcado.</p>'}</div>
  <div class="sumcard"><small>Faturado no mês</small><div><b class="num">${brl0(fat)}</b><span class="num">${brl0(rec)} recebido</span></div></div>
