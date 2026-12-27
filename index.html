@@ -528,6 +528,26 @@ nav.side .meses button:hover{background:#1a1c1c}
 .mgp{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(61,220,151,.12);color:var(--gr-t)}.mgp.w{background:rgba(245,185,58,.12);color:var(--amb)}
 .kc .rp{margin-top:10px;max-width:100%;white-space:normal}.kc.hl .rp{background:rgba(255,255,255,.15);border-color:transparent;color:#fff}
 .kc span{display:block}.kc span+span{margin-top:2px}
+
+/* v4: menu com mais folga e barras de rolagem discretas */
+*{scrollbar-width:thin;scrollbar-color:#2f3434 transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2f3434;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:#3d4444}
+nav.side{scrollbar-width:none}nav.side::-webkit-scrollbar{display:none}
+@media(min-width:861px){.app{grid-template-columns:268px minmax(0,1fr)}}
+.logo{min-width:0}.logo b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.logo em{flex:none;margin-left:2px;font-size:11px;padding:2px 6px;border-radius:5px;background:rgba(15,122,132,.18)}
+.logo .col{flex:none}
+.sbusca{white-space:nowrap}
+nav.side .lrow,nav.side .tiles button span{white-space:nowrap}
+.sumcard div{flex-direction:column!important;align-items:flex-start!important;gap:2px}
+.sumcard span{font-weight:500;color:var(--mut)}
+.sumcard{flex:none}
+.logo .lg{min-width:0;display:flex;flex-direction:column;line-height:1.2}.logo .lg small{font-size:11px;color:var(--pe-t);opacity:1;font-weight:600}
+nav.side .plist2 button{padding-top:6px;padding-bottom:6px}
+@media(max-height:760px) and (min-width:861px){nav.side .stit:nth-of-type(2),nav.side .plist2{display:none}}
+nav.side .sumcard,nav.side .dash{display:none!important}
 </style>
 
 
@@ -686,15 +706,15 @@ const prim=n=>n.replace(/^Dra?\. /,'');
 const TELAS=[['painel','Início'],['agenda','Agenda'],['pacientes','Pacientes'],['financeiro','Caixa'],['estoque','Estoque'],['procs','Preços']];
 const CORP=['var(--ind)','var(--amb)','var(--blue)'];
 function nav(){
- const prox=S.db.ags.filter(a=>(a.st==='agendado'||a.st==='confirmado')&&!passou(a.d,a.t)).sort((a,b)=>(a.d+hm(a.t)).localeCompare(b.d+hm(b.t))).slice(0,6);
+ const prox=S.db.ags.filter(a=>(a.st==='agendado'||a.st==='confirmado')&&!passou(a.d,a.t)).sort((a,b)=>(a.d+hm(a.t)).localeCompare(b.d+hm(b.t))).slice(0,4);
  const m=HOJE.slice(0,7),fat=doMes(m).reduce((s,a)=>s+a.valor,0),rec=doMes(m).filter(a=>a.pago).reduce((s,a)=>s+a.valor,0);
  const pm=(()=>{const[y,mm]=m.split('-').map(Number),d=new Date(y,mm-2,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`})();
  const fpm=doMes(pm).reduce((s,a)=>s+a.valor,0);
  const k=v=>v>=1000?`+${(v/1000).toFixed(1).replace('.',',')}k`:`+${v}`;
  const al=alertas().length,sum=S.db.pac.filter(p=>p.ultima&&!S.db.ags.some(a=>a.pac===p.id&&a.st==='realizado')).length;
  const tiles=TELAS;
- $('nav').innerHTML=`<div class="logo"><i>C</i><b>Clínica Exemplo</b><em>${({odonto:'ODONTO',vet:'VET',estetica:'ESTÉTICA',fisio:'FISIO'})[S.tipo]}</em><span class="col">${ic('painelL')}</span></div>
- <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente<kbd>Ctrl K</kbd></button>
+ $('nav').innerHTML=`<div class="logo"><i>C</i><span class="lg"><b>Clínica Exemplo</b><small>${({odonto:'Odontologia',vet:'Veterinária',estetica:'Estética',fisio:'Fisioterapia'})[S.tipo]}</small></span><span class="col">${ic('painelL')}</span></div>
+ <button class="sbusca" data-a="buscar">${ic('busca')}Buscar paciente</button>
  <div class="tiles">${tiles.map(([id,l])=>`<button data-a="tela" data-v="${id}" class="${S.tela===id?'on':''} ${id==='estoque'||id==='procs'?'mob':''}" ${S.tela===id?'aria-current="page"':''}>${ic(id)}<span>${l}</span></button>`).join('')}</div>
  <button class="lrow" data-a="tela" data-v="estoque" ${S.tela==='estoque'&&S.estTab==='ins'?'aria-current="page"':''}>${ic('estoque')}Estoque<i class="${al?'w':'ok'}" title="${al?al+' alertas':'Tudo em ordem'}"></i></button>
  <button class="lrow" data-a="procs" data-v="tab" ${S.tela==='procs'&&S.procTab==='tab'?'aria-current="page"':''}>${ic('procs')}Procedimentos e valores</button>
@@ -706,7 +726,7 @@ function nav(){
  <div class="stit">Próximas consultas</div>
  <div class="plist2">${prox.map(a=>`<button data-a="ver" data-v="${a.id}"><i style="background:${CORP[a.prof]}"></i><span>${esc(P(a.pac).nome)}</span><small>${a.d===ymd(agora)?'hoje':dShort(a.d).slice(0,5)} ${hm(a.t)}</small></button>`).join('')||'<p class="mut sm">Nada marcado.</p>'}</div>
  <div class="sumcard"><small>Faturado no mês</small><div><b class="num">${brl0(fat)}</b><span class="num">${brl0(rec)} recebido</span></div></div>
- <button class="dash" data-a="nova">${ic('mais')}Nova consulta<kbd>N</kbd></button>`;
+ <button class="dash" data-a="nova">${ic('mais')}Nova consulta</button>`;
 }
 // ---------- agenda ----------
 function proximo(){
